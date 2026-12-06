@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#090909" />
-  <meta name="description" content="KYZEN ENHANCE - AI Photo Enhancer powered by HitPaw API" />
+  <meta name="description" content="KYZEN ENHANCE - AI Photo Enhancer" />
   <title>KYZEN ENHANCE — AI Photo Enhancer</title>
 
   <!-- Google Fonts: Inter -->
@@ -878,13 +878,6 @@
       margin-top: 2px;
     }
 
-    .disclaimer-text {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-
     .btn-secondary {
       width: 100%;
       margin-top: 14px;
@@ -899,107 +892,8 @@
     }
 
     /* ==========================================================================
-       8. API SETTINGS & ABOUT VIEWS
+       8. ABOUT VIEW
        ========================================================================== */
-    .input-field {
-      width: 100%;
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-silver);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      transition: border-color var(--transition-fast);
-    }
-
-    .input-field:focus {
-      outline: none;
-      border-color: var(--accent-silver);
-    }
-
-    .input-field[readonly] {
-      color: var(--text-secondary);
-      cursor: default;
-    }
-
-    .api-key-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .api-key-wrapper .input-field {
-      padding-right: 48px;
-    }
-
-    .toggle-visibility-btn {
-      position: absolute !important;
-      right: 8px;
-      width: 32px;
-      height: 32px;
-      border-radius: 7px;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .config-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-silver);
-      background-color: var(--bg-input);
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--text-muted);
-    }
-
-    .config-status-pill.configured .status-dot {
-      background-color: var(--success);
-    }
-
-    .config-status-pill.configured {
-      color: var(--text-primary);
-      border-color: rgba(34, 197, 94, 0.35);
-    }
-
-    .security-note-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-silver);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .security-note-box strong {
-      color: var(--text-primary);
-    }
-
-    .code-snippet {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background-color: #090909;
-      border: 1px solid var(--border-silver);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: var(--accent-silver-dark);
-      overflow-x: auto;
-    }
-
     .about-list {
       list-style: none;
       display: flex;
@@ -1188,14 +1082,6 @@
         </svg>
         <span>About</span>
       </button>
-
-      <button type="button" class="nav-item glass-silver-btn" data-nav-target="settings">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-        <span>API Settings</span>
-      </button>
     </nav>
 
     <!-- D. UCAPAN DI PALING BAWAH -->
@@ -1299,14 +1185,6 @@
           <div class="select-wrapper">
             <select id="aiModelSelect" class="model-select">
               <option value="general_2x" data-scale="2">General 2x</option>
-              <option value="general_4x" data-scale="4">General 4x</option>
-              <option value="face_natural_2x" data-scale="2">Face Natural 2x</option>
-              <option value="face_natural_4x" data-scale="4">Face Natural 4x</option>
-              <option value="face_clear_2x" data-scale="2">Face Clear 2x</option>
-              <option value="face_clear_4x" data-scale="4">Face Clear 4x</option>
-              <option value="high_fidelity_2x" data-scale="2">High Fidelity 2x</option>
-              <option value="high_fidelity_4x" data-scale="4">High Fidelity 4x</option>
-              <option value="detail_denoise_1x" data-scale="1">Detail Denoise 1x</option>
             </select>
             <span class="select-chevron" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1349,11 +1227,11 @@
         <div class="compare-stage" id="compareStage">
           <img id="resultBeforeImg" alt="Foto sebelum enhancement" />
           <div class="compare-after-layer" id="compareAfterLayer">
-            <img id="resultAfterImg" alt="Foto sesudah simulasi enhancement" />
+            <img id="resultAfterImg" alt="Foto sesudah enhancement" />
           </div>
 
           <span class="compare-tag before" id="tagBefore">BEFORE</span>
-          <span class="compare-tag after" id="tagAfter">AFTER (SIM)</span>
+          <span class="compare-tag after" id="tagAfter">AFTER</span>
 
           <div class="compare-divider" id="compareDivider">
             <div class="compare-handle" aria-hidden="true">
@@ -1393,13 +1271,9 @@
           </div>
           <div class="info-box">
             <div class="info-box-label">Processing Mode</div>
-            <div class="info-box-value">Frontend Preview Simulation</div>
+            <div class="info-box-value">HitPaw AI Enhancement</div>
           </div>
         </div>
-
-        <p class="disclaimer-text">
-          Catatan: Hasil di atas merupakan simulasi pratinjau frontend untuk pengujian antarmuka. Pemrosesan AI HitPaw sesungguhnya akan berjalan setelah endpoint backend Vercel dihubungkan.
-        </p>
 
         <button type="button" class="btn-secondary glass-silver-btn" id="downloadResultBtn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1456,60 +1330,6 @@
         </ul>
       </div>
     </section>
-
-    <!-- ======================================================================
-         VIEW 3: API SETTINGS
-         ====================================================================== -->
-    <section id="view-settings" class="view-section" aria-labelledby="settingsHeading">
-      <div class="hero-header">
-        <h1 id="settingsHeading" class="hero-title">API SETTINGS</h1>
-        <p class="hero-subtitle">Konfigurasi koneksi HitPaw API &amp; kesiapan backend Vercel.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">HitPaw API Configuration</h2>
-          <span class="config-status-pill" id="apiConfigStatus">
-            <span class="status-dot"></span>
-            <span id="apiConfigStatusText">Not Configured</span>
-          </span>
-        </div>
-
-        <form id="apiSettingsForm" autocomplete="off">
-          <div class="form-group" style="margin-bottom: 14px;">
-            <label for="apiProviderInput" class="form-label">API Provider</label>
-            <input type="text" id="apiProviderInput" class="input-field" value="HitPaw" readonly />
-          </div>
-
-          <div class="form-group" style="margin-bottom: 14px;">
-            <label for="apiBaseUrlInput" class="form-label">Base URL</label>
-            <input type="url" id="apiBaseUrlInput" class="input-field" value="https://api-base.hitpaw.com" required />
-          </div>
-
-          <div class="form-group">
-            <p class="form-label">API Key</p>
-            <input type="text" class="input-field" value="Disimpan aman di Vercel Environment Variables" readonly />
-          </div>
-
-          <button type="submit" class="btn-primary glass-silver-btn" id="saveSettingsBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-              <polyline points="17 21 17 13 7 13 7 21"/>
-              <polyline points="7 3 7 8 15 8"/>
-            </svg>
-            <span>Save Settings</span>
-          </button>
-        </form>
-
-        <div class="status-banner" id="settingsStatusBanner" role="status" aria-live="polite"></div>
-
-        <div class="security-note-box">
-          <strong>Keamanan API:</strong>
-          API Key tidak disimpan di browser. Tambahkan API Key HitPaw pada Vercel Project → Settings → Environment Variables dengan nama <code>HITPAW_API_KEY</code>, lalu lakukan redeploy.
-          <pre class="code-snippet">Browser → /api/enhance → Vercel Function → HitPaw API</pre>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ========================================================================
@@ -1529,7 +1349,7 @@
        ======================================================================== -->
   <footer class="site-footer">
     <div class="footer-brand">KYZEN ENHANCE</div>
-    <div>Powered by HitPaw API &bull; Developed by Kyzen.</div>
+    <div>WEB HD ZENHDIN CRATE BY KYZEN</div>
   </footer>
 
   <!-- ========================================================================
@@ -1547,6 +1367,7 @@
       originalWidth: 0,
       originalHeight: 0,
       simulatedResultDataUrl: null,
+      simulatedResultMime: 'image/jpeg',
       selectedModel: 'general_2x',
       selectedScale: 2,
       isProcessing: false
@@ -1565,8 +1386,7 @@
       const navButtons = document.querySelectorAll('[data-nav-target]');
       const viewSections = {
         home: document.getElementById('view-home'),
-        about: document.getElementById('view-about'),
-        settings: document.getElementById('view-settings')
+        about: document.getElementById('view-about')
       };
 
       function openSidebar() {
@@ -1873,7 +1693,7 @@
 
     /**
      * ========================================================================
-     * 6. ENHANCEMENT ENGINE (FRONTEND SIMULATION + VERCEL BACKEND HOOK)
+     * 6. ENHANCEMENT ENGINE (VERCEL BACKEND HOOK)
      * ========================================================================
      */
     const EnhancementModule = (() => {
@@ -1936,7 +1756,7 @@
 
           for (let attempt = 0; attempt < 45; attempt++) {
             setLoadingState(true, `AI sedang memproses foto... (${attempt + 1}/45)`);
-            await new Promise(resolve => setTimeout(resolve, 4000));
+            await new Promise((resolve) => setTimeout(resolve, 4000));
 
             const statusResponse = await fetch(`/api/status?job_id=${encodeURIComponent(task.job_id)}`);
             const statusData = await statusResponse.json().catch(() => ({}));
@@ -2003,32 +1823,7 @@
 
     /**
      * ========================================================================
-     * 7. API SETTINGS MODULE (SESSION STORAGE ONLY - NO HARDCODED SECRETS)
-     * ========================================================================
-     */
-    const ApiSettingsModule = (() => {
-      const form = document.getElementById('apiSettingsForm');
-      const baseUrlInput = document.getElementById('apiBaseUrlInput');
-      const statusPill = document.getElementById('apiConfigStatus');
-      const statusPillText = document.getElementById('apiConfigStatusText');
-      const settingsBanner = document.getElementById('settingsStatusBanner');
-
-      function init() {
-        baseUrlInput.value = 'https://api-base.hitpaw.com';
-        statusPill.classList.add('configured');
-        statusPillText.textContent = 'Server-side';
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          settingsBanner.textContent = 'Base URL HitPaw sudah ditentukan di backend. API Key diatur melalui Vercel Environment Variables.';
-          settingsBanner.className = 'status-banner active';
-        });
-      }
-      return { init };
-    })();
-
-    /**
-     * ========================================================================
-     * 8. SINGLETON BACKGROUND AUDIO & SILENT VIDEO BANNER MODULE
+     * 7. SINGLETON BACKGROUND AUDIO & SILENT VIDEO BANNER MODULE
      * ========================================================================
      */
     const BackgroundAudioModule = (() => {
@@ -2094,7 +1889,7 @@
 
     /**
      * ========================================================================
-     * 9. INITIALIZE APPLICATION
+     * 8. INITIALIZE APPLICATION
      * ========================================================================
      */
     document.addEventListener('DOMContentLoaded', () => {
@@ -2103,7 +1898,6 @@
       ModelModule.init();
       ComparisonModule.init();
       EnhancementModule.init();
-      ApiSettingsModule.init();
       BackgroundAudioModule.init();
     });
   </script>
