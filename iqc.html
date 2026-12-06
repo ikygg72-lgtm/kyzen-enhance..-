@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#070708" />
+  <meta name="description" content="IQC Generator by Kyzen — Create your iPhone chat image." />
+  <title>IQC Generator — Create your iPhone Chat</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (THEME: LUXURY DARK GLASS UI)
+       ========================================================================== */
+    :root {
+      --bg-primary: #060607;
+      --bg-secondary: #0c0c0e;
+      --bg-card: rgba(18, 18, 21, 0.76);
+      --bg-elevated: rgba(26, 26, 30, 0.84);
+      --bg-input: rgba(10, 10, 12, 0.88);
+      --border-silver: rgba(228, 228, 231, 0.14);
+      --border-silver-hover: rgba(244, 244, 245, 0.32);
+      --glass-silver-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(161, 161, 170, 0.05) 100%);
+      --glass-silver-primary-bg: linear-gradient(145deg, rgba(244, 244, 245, 0.22) 0%, rgba(161, 161, 170, 0.10) 100%);
+      --glass-silver-border: rgba(255, 255, 255, 0.20);
+      --glass-silver-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 4px 18px rgba(0, 0, 0, 0.42);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-silver: #e4e4e7;
+      --accent-silver-dark: #a1a1aa;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius-sm: 9px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition-fast: 0.18s ease;
+      --transition-smooth: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --navbar-height: 60px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    body {
+      position: relative;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 212, 216, 0.08) 0%, rgba(24, 24, 27, 0.02) 42%, transparent 72%),
+        linear-gradient(180deg, #070708 0%, #0b0b0d 48%, #060607 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-top: var(--navbar-height);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient Luxury Dark Glow & Ultra-Subtle Glass Reflection Layer */
+    .luxury-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .luxury-ambient-bg::before {
+      content: '';
+      position: absolute;
+      top: -18%;
+      left: 50%;
+      width: min(860px, 130vw);
+      height: 520px;
+      transform: translateX(-50%);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(228, 228, 231, 0.075) 0%,
+        rgba(161, 161, 170, 0.03) 45%,
+        transparent 75%
+      );
+      animation: ambientPulse 12s ease-in-out infinite alternate;
+      will-change: opacity, transform;
+    }
+
+    .luxury-ambient-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    @keyframes ambientPulse {
+      0% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.04);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .luxury-ambient-bg::before {
+        animation: none;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       1B. SILVER GLASS UI COMPONENT SYSTEM (ALL BUTTONS)
+       ========================================================================== */
+    .glass-silver-btn {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-silver-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-silver-border);
+      box-shadow: var(--glass-silver-highlight);
+      color: #ffffff;
+      transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-silver-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 85%
+      );
+      transform: translateX(-125%);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .glass-silver-btn:hover:not(:disabled)::before {
+      transform: translateX(125%);
+    }
+
+    .glass-silver-btn:hover:not(:disabled) {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(161, 161, 170, 0.08) 100%);
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 6px 22px rgba(0, 0, 0, 0.48);
+    }
+
+    .glass-silver-btn:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+
+    .glass-silver-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       2. NAVBAR (FIXED TOP, ALWAYS VISIBLE ON SCROLL, RESPONSIVE)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 40;
+      height: var(--navbar-height);
+      background: linear-gradient(180deg, rgba(12, 12, 14, 0.88) 0%, rgba(8, 8, 10, 0.80) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-silver);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04), 0 6px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .navbar-inner {
+      max-width: 960px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      transition: opacity var(--transition-fast);
+    }
+
+    .brand-logo:hover {
+      opacity: 0.86;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--glass-silver-border);
+      background: var(--glass-silver-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-silver);
+    }
+
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       3. RIGHT SIDEBAR DRAWER & BACKDROP
+       ========================================================================== */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background-color: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .sidebar-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 50;
+      width: 300px;
+      max-width: 85vw;
+      height: 100dvh;
+      background: linear-gradient(180deg, rgba(16, 16, 19, 0.95) 0%, rgba(10, 10, 12, 0.97) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-left: 1px solid var(--border-silver);
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+      overflow-y: auto;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar-top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    /* A. Developer Profile (Top) */
+    .dev-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-silver);
+    }
+
+    .dev-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--border-silver-hover);
+      background-color: var(--bg-card);
+      margin-bottom: 10px;
+    }
+
+    .dev-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dev-role {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* B. Developer Contacts */
+    .dev-contacts {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-silver);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dev-handle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding: 2px 4px 6px;
+      font-weight: 500;
+    }
+
+    .dev-handle span {
+      color: var(--text-primary);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* C. Sidebar Navigation Menu */
+    .sidebar-nav {
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      background: var(--glass-silver-primary-bg);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: var(--glass-silver-highlight);
+    }
+
+    /* D. Bottom Message */
+    .sidebar-footer-note {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-silver);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT, VIDEO BANNER & GLASS CARDS
+       ========================================================================== */
+    .main-container {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      text-shadow: 0 2px 18px rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Video Banner (16:9, autoplay, loop, playsinline, with original audio) */
+    .video-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: #0b0b0d;
+      border: 1px solid var(--border-silver-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 14px 36px rgba(0, 0, 0, 0.58);
+      margin-bottom: 18px;
+    }
+
+    .video-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-banner::-webkit-media-controls,
+    .video-banner::-webkit-media-controls-enclosure,
+    .video-banner::-webkit-media-controls-panel,
+    .video-banner::-webkit-media-controls-play-button,
+    .video-banner::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none;
+    }
+
+    /* Discreet Glass Audio Toggle Pill inside Banner Corner */
+    .banner-audio-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(145deg, rgba(22, 22, 26, 0.72) 0%, rgba(10, 10, 12, 0.62) 100%);
+    }
+
+    .banner-audio-btn.is-active {
+      opacity: 0.72;
+    }
+
+    .banner-audio-btn.is-active:hover {
+      opacity: 1;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 22, 26, 0.78) 0%, rgba(14, 14, 17, 0.84) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-silver);
+      border-radius: var(--radius-lg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px rgba(0, 0, 0, 0.44);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-silver);
+    }
+
+    /* ==========================================================================
+       5. FORM ELEMENTS, SELECT & PRIMARY BUTTON
+       ========================================================================== */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    .model-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-silver);
+      border-radius: var(--radius-md);
+      padding: 12px 40px 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .model-select:focus {
+      outline: none;
+      border-color: var(--accent-silver);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-secondary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      background: var(--glass-silver-primary-bg);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      border: 1px solid var(--border-silver);
+      background-color: var(--bg-input);
+      color: var(--text-secondary);
+    }
+
+    .status-banner.active {
+      display: block;
+    }
+
+    .status-banner.error {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* ==========================================================================
+       6. RESULT SECTION & INPUTS
+       ========================================================================== */
+    .result-section {
+      display: none;
+    }
+
+    .result-section.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .sim-badge {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: #fde047;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-silver);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-silver);
+    }
+
+    .config-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-silver);
+      background-color: var(--bg-input);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+    }
+
+    .config-status-pill.configured .status-dot {
+      background-color: var(--success);
+    }
+
+    .config-status-pill.configured {
+      color: var(--text-primary);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .about-list li {
+      padding-left: 14px;
+      border-left: 2px solid var(--border-silver-hover);
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-silver);
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 22px 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-brand {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE TWEAKS & IQC GENERATOR ADDITIONS
+       ========================================================================== */
+    .iqc-textarea {
+      width: 100%;
+      min-height: 142px;
+      resize: vertical;
+      line-height: 1.6;
+      font-family: inherit;
+    }
+
+    .character-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      margin-top: 6px;
+    }
+
+    .advanced-toggle {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .advanced-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-silver);
+    }
+
+    .advanced-panel.active {
+      display: grid;
+      gap: 14px;
+    }
+
+    .iqc-result-image {
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+    }
+
+    .result-image-wrap {
+      display: none;
+      padding: 10px;
+      border: 1px solid var(--border-silver);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      text-align: center;
+    }
+
+    .result-image-wrap.active {
+      display: block;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .result-actions .btn-secondary {
+      margin-top: 0;
+    }
+
+    .small-note {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .main-container {
+        padding: 20px 14px 48px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .iqc-textarea {
+        min-height: 125px;
+      }
+
+      .banner-audio-btn {
+        right: 9px;
+        bottom: 9px;
+        padding: 5px 10px;
+        font-size: 0.68rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Luxury Background Layer -->
+  <div class="luxury-ambient-bg" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVBAR (FIXED TOP)
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="brand-logo" data-nav-target="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.6-6.4-2.1 2.1m-6.6 6.6-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1"/>
+          </svg>
+        </span>
+        <span>IQC GENERATOR</span>
+      </a>
+
+      <button type="button" class="hamburger-btn glass-silver-btn" id="openSidebarBtn" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="rightSidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SIDEBAR BACKDROP & DRAWER
+       ======================================================================== -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="rightSidebar" aria-label="Sidebar Developer dan Navigasi">
+    <div class="sidebar-top-bar">
+      <button type="button" class="sidebar-close-btn glass-silver-btn" id="closeSidebarBtn" aria-label="Tutup Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- A. PROFIL DEVELOPER (PALING ATAS) -->
+    <div class="dev-profile">
+      <img
+        src="https://user33969.na.imgto.link/public/20261206/2b7b675616aa62b1c6a65a86-493306.avif"
+        alt="Foto Profil Kyzen"
+        class="dev-avatar"
+        loading="lazy"
+      />
+      <div class="dev-name">Kyzen</div>
+      <div class="dev-role">Developer</div>
+    </div>
+
+    <!-- B. KONTAK DEVELOPER -->
+    <div class="dev-contacts">
+      <div class="dev-handle">Developer: <span>@kyzen</span></div>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/6285129914801" target="_blank" rel="noopener noreferrer" class="contact-row glass-silver-btn">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 201-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+        </span>
+        <span>WhatsApp</span>
+      </a>
+
+      <!-- Telegram -->
+      <a href="https://t.me/kyzennnnnnn" target="_blank" rel="noopener noreferrer" class="contact-row glass-silver-btn">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#26A5E4">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </span>
+        <span>Telegram</span>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@kyyngantyukk" target="_blank" rel="noopener noreferrer" class="contact-row glass-silver-btn">
+        <span class="contact-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#25F4EE" transform="translate(-0.7, -0.6)"/>
+            <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#FE2C55" transform="translate(0.7, 0.6)"/>
+            <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span>TikTok</span>
+      </a>
+    </div>
+
+    <!-- C. NAVIGASI MENU -->
+    <nav class="sidebar-nav" aria-label="Menu Utama">
+      <a href="index.html" class="nav-item glass-silver-btn" aria-label="Kembali ke menu utama ZenHDIN">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="m12 19-7-7 7-7"></path>
+        </svg>
+        <span>Kembali ke ZenHDIN</span>
+      </a>
+
+      <button type="button" class="nav-item glass-silver-btn active" data-nav-target="home">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item glass-silver-btn" data-nav-target="about">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>About</span>
+      </button>
+    </nav>
+
+    <!-- D. UCAPAN DI PALING BAWAH -->
+    <p class="sidebar-footer-note">
+      Terima kasih sudah menggunakan IQC Generator. Kalau ada apa-apa, hubungi kontak di atas.
+    </p>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN CONTENT: IQC GENERATOR
+       ======================================================================== -->
+  <main class="main-container">
+    <section id="view-home" class="view-section active" aria-labelledby="mainHeading">
+      <div class="hero-header">
+        <h1 id="mainHeading" class="hero-title">IQC GENERATOR</h1>
+        <p class="hero-subtitle">Create your iPhone chat image.</p>
+      </div>
+
+      <div class="video-banner-wrap" id="videoBannerWrap">
+        <video
+          id="heroVideoBanner"
+          class="video-banner"
+          src="https://videotourl.com/videos/1796580080007-7831ee3f-0c73-4d4a-834f-cee4bd61c8ec.mp4"
+          autoplay
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+        ></video>
+        <button
+          type="button"
+          class="banner-audio-btn glass-silver-btn"
+          id="bannerAudioBtn"
+          aria-label="Aktifkan atau matikan suara video"
+        >
+          <span id="bannerAudioIcon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </span>
+          <span id="bannerAudioLabel">Unmute</span>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. Create Your IQC</h2>
+          <span class="config-status-pill configured"><span class="status-dot"></span><span>Ready</span></span>
+        </div>
+
+        <div class="form-group">
+          <label for="messageText" class="form-label">Message Text</label>
+          <textarea
+            id="messageText"
+            class="input-field iqc-textarea"
+            maxlength="2000"
+            placeholder="Tulis pesan yang ingin ditampilkan di iPhone chat..."
+            aria-describedby="characterCount"
+          ></textarea>
+          <div class="character-row">
+            <span>Masukkan teks pesan IQC kamu.</span>
+            <span id="characterCount">0 / 2000</span>
+          </div>
+        </div>
+
+        <button type="button" class="advanced-toggle glass-silver-btn" id="advancedToggle" aria-expanded="false" aria-controls="advancedPanel">
+          <span>⚙ Advanced Settings</span>
+          <span id="advancedChevron" aria-hidden="true">＋</span>
+        </button>
+
+        <div class="advanced-panel" id="advancedPanel">
+          <div class="form-group">
+            <label for="timeInput" class="form-label">Time</label>
+            <input type="text" id="timeInput" class="input-field" value="12.00" maxlength="5" placeholder="12.00" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="batteryInput" class="form-label">Battery Percentage</label>
+            <input type="number" id="batteryInput" class="input-field" value="90" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="carrierInput" class="form-label">Carrier Name</label>
+            <input type="text" id="carrierInput" class="input-field" value="AXIS" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="emojiStyleInput" class="form-label">Emoji Style</label>
+            <div class="select-wrapper">
+              <select id="emojiStyleInput" class="model-select">
+                <option value="apple" selected>Apple</option>
+                <option value="google">Google</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </div>
+          </div>
+          <p class="small-note">Pengaturan lanjutan dikirim ke API utama. API cadangan hanya menerima teks sesuai dukungan API-nya.</p>
+        </div>
+
+        <button type="button" class="btn-primary glass-silver-btn" id="generateBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/>
+          </svg>
+          <span>GENERATE IQC</span>
+        </button>
+
+        <div class="status-banner" id="generateStatus" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card result-section" id="resultSection">
+        <div class="card-header">
+          <h2 class="card-title">2. Result Preview</h2>
+          <span class="sim-badge">IQC IMAGE</span>
+        </div>
+        <div class="result-image-wrap" id="resultImageWrap">
+          <img id="resultImage" class="iqc-result-image" alt="Hasil gambar iPhone Quoted Chat" />
+        </div>
+        <p class="small-note" style="margin-top:10px" id="resultInfo">Gambar hasil dari server akan ditampilkan di sini.</p>
+        <div class="result-actions" style="margin-top:14px">
+          <button type="button" class="btn-secondary glass-silver-btn" id="downloadBtn" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download Image</span>
+          </button>
+          <button type="button" class="btn-secondary glass-silver-btn" id="generateAgainBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 7v5h-5M4 17v-5h5"/>
+              <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
+            </svg>
+            <span>Generate Again</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-about" class="view-section" aria-labelledby="aboutHeading">
+      <div class="hero-header">
+        <h1 id="aboutHeading" class="hero-title">ABOUT IQC GENERATOR</h1>
+        <p class="hero-subtitle">Create iPhone-style quoted chat images with ease.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Tentang Website</h2></div>
+        <ul class="about-list">
+          <li><strong>IQC Generator</strong> adalah website untuk mengubah teks menjadi gambar bergaya iPhone Quoted Chat.</li>
+          <li>Masukkan pesan, sesuaikan pengaturan tampilan, lalu generate untuk mendapatkan gambar dari layanan API.</li>
+          <li>Hasil gambar berasal dari API, bukan gambar contoh atau simulasi frontend.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Informasi Pengembang</h2></div>
+        <ul class="about-list">
+          <li><strong>Developer:</strong> Kyzen</li>
+          <li><strong>Project:</strong> IQC Generator</li>
+          <li><strong>Deployment:</strong> Vercel</li>
+          <li>Crafted with care by Kyzen.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">IQC GENERATOR</div>
+    <div>Crafted with care by Kyzen.</div>
+    <div>© 2026 Zen Enchan. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        isGenerating: false,
+        imageUrl: null,
+        imageBlob: null,
+        userUnmuted: false
+      };
+
+      /* ======================================================================
+         1. SIDEBAR & NAVIGATION (HOME / ABOUT)
+         ====================================================================== */
+      const sidebar = $('rightSidebar');
+      const backdrop = $('sidebarBackdrop');
+      const openSidebarBtn = $('openSidebarBtn');
+      const closeSidebarBtn = $('closeSidebarBtn');
+
+      function closeSidebar() {
+        sidebar.classList.remove('active');
+        backdrop.classList.remove('active');
+        openSidebarBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      function openSidebar() {
+        sidebar.classList.add('active');
+        backdrop.classList.add('active');
+        openSidebarBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function switchView(key) {
+        const validViews = ['home', 'about'];
+        if (!validViews.includes(key)) return;
+
+        validViews.forEach((name) => {
+          const section = $('view-' + name);
+          if (section) section.classList.toggle('active', name === key);
+        });
+
+        document.querySelectorAll('.sidebar-nav .nav-item').forEach((button) => {
+          button.classList.toggle('active', button.dataset.navTarget === key);
+        });
+
+        closeSidebar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Pertahankan status audio & pemutaran video saat berpindah halaman
+        if (heroVideo && state.userUnmuted) {
+          heroVideo.muted = false;
+          if (heroVideo.paused) {
+            heroVideo.play().catch(() => {});
+          }
+        }
+      }
+
+      openSidebarBtn.addEventListener('click', openSidebar);
+      closeSidebarBtn.addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeSidebar();
+      });
+      document.querySelectorAll('[data-nav-target]').forEach((element) => {
+        element.addEventListener('click', (event) => {
+          event.preventDefault();
+          switchView(element.dataset.navTarget);
+        });
+      });
+
+      /* ======================================================================
+         2. VIDEO BANNER AUTOPLAY WITH ORIGINAL AUDIO & FALLBACK UNMUTE CONTROL
+         ====================================================================== */
+      const heroVideo = $('heroVideoBanner');
+      const bannerAudioBtn = $('bannerAudioBtn');
+      const bannerAudioIcon = $('bannerAudioIcon');
+      const bannerAudioLabel = $('bannerAudioLabel');
+
+      const ICON_SOUND_OFF =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+        '<line x1="23" y1="9" x2="17" y2="15"></line>' +
+        '<line x1="17" y1="9" x2="23" y2="15"></line>' +
+        '</svg>';
+
+      const ICON_SOUND_ON =
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+        '</svg>';
+
+      function updateAudioUI(isSoundActive) {
+        if (!bannerAudioBtn) return;
+        bannerAudioIcon.innerHTML = isSoundActive ? ICON_SOUND_ON : ICON_SOUND_OFF;
+        bannerAudioLabel.textContent = isSoundActive ? 'Sound On' : 'Unmute';
+        bannerAudioBtn.classList.toggle('is-active', isSoundActive);
+      }
+
+      async function initBannerVideoWithAudio() {
+        if (!heroVideo) return;
+        heroVideo.muted = false;
+        heroVideo.volume = 1.0;
+
+        try {
+          await heroVideo.play();
+          state.userUnmuted = !heroVideo.muted;
+          updateAudioUI(state.userUnmuted);
+        } catch (_err) {
+          // Browser memblokir autoplay bersuara: putar video visual dengan mute dan tampilkan tombol Unmute
+          heroVideo.muted = true;
+          state.userUnmuted = false;
+          updateAudioUI(false);
+          heroVideo.play().catch(() => {});
+        }
+      }
+
+      if (bannerAudioBtn && heroVideo) {
+        bannerAudioBtn.addEventListener('click', async (event) => {
+          event.stopPropagation();
+          if (heroVideo.muted || heroVideo.paused) {
+            heroVideo.muted = false;
+            heroVideo.volume = 1.0;
+            try {
+              await heroVideo.play();
+              state.userUnmuted = true;
+              updateAudioUI(true);
+            } catch (_err) {
+              heroVideo.muted = true;
+              state.userUnmuted = false;
+              updateAudioUI(false);
+            }
+          } else {
+            heroVideo.muted = true;
+            state.userUnmuted = false;
+            updateAudioUI(false);
+          }
+        });
+
+        // Jika pengguna mengetuk area banner saat audio masih diblokir browser, langsung aktifkan suara
+        $('videoBannerWrap').addEventListener('click', async () => {
+          if (heroVideo.muted && !state.userUnmuted) {
+            heroVideo.muted = false;
+            heroVideo.volume = 1.0;
+            try {
+              await heroVideo.play();
+              state.userUnmuted = true;
+              updateAudioUI(true);
+            } catch (_err) {
+              heroVideo.muted = true;
+            }
+          }
+        });
+      }
+
+      initBannerVideoWithAudio();
+
+      /* ======================================================================
+         3. IQC GENERATOR FORM, PRIMARY + FALLBACK API & DOWNLOAD
+         ====================================================================== */
+      const messageInput = $('messageText');
+      const characterCount = $('characterCount');
+      const generateBtn = $('generateBtn');
+      const status = $('generateStatus');
+      const resultSection = $('resultSection');
+      const resultImage = $('resultImage');
+      const resultImageWrap = $('resultImageWrap');
+      const downloadBtn = $('downloadBtn');
+
+      const GENERATE_BTN_DEFAULT_HTML =
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/>' +
+        '</svg>' +
+        '<span>GENERATE IQC</span>';
+
+      messageInput.addEventListener('input', () => {
+        characterCount.textContent = `${messageInput.value.length} / 2000`;
+      });
+
+      $('advancedToggle').addEventListener('click', () => {
+        const panel = $('advancedPanel');
+        const expanded = panel.classList.toggle('active');
+        $('advancedToggle').setAttribute('aria-expanded', String(expanded));
+        $('advancedChevron').textContent = expanded ? '－' : '＋';
+      });
+
+      function showStatus(message, isError = false) {
+        status.textContent = message;
+        status.className = 'status-banner active' + (isError ? ' error' : '');
+      }
+
+      function setLoading(loading) {
+        state.isGenerating = loading;
+        generateBtn.disabled = loading;
+        generateBtn.innerHTML = loading
+          ? '<span class="spinner" aria-hidden="true"></span><span>GENERATING...</span>'
+          : GENERATE_BTN_DEFAULT_HTML;
+      }
+
+      function clearOldResult() {
+        if (state.imageUrl) URL.revokeObjectURL(state.imageUrl);
+        state.imageUrl = null;
+        state.imageBlob = null;
+        resultImage.removeAttribute('src');
+        resultImageWrap.classList.remove('active');
+        downloadBtn.disabled = true;
+      }
+
+      async function generateIQC() {
+        if (state.isGenerating) return;
+
+        const messageText = messageInput.value.trim();
+        if (!messageText) {
+          showStatus('Masukkan teks pesan terlebih dahulu.', true);
+          messageInput.focus();
+          return;
+        }
+        if (messageText.length > 2000) {
+          showStatus('Teks terlalu panjang. Maksimal 2000 karakter.', true);
+          return;
+        }
+
+        const battery = Number($('batteryInput').value);
+        if (!Number.isInteger(battery) || battery < 1 || battery > 100) {
+          showStatus('Battery percentage harus antara 1 sampai 100.', true);
+          return;
+        }
+        const time = $('timeInput').value.trim();
+        if (!/^(?:[01]\d|2[0-3])\.[0-5]\d$/.test(time)) {
+          showStatus('Format waktu harus HH.MM, contoh 12.00.', true);
+          return;
+        }
+        const carrier = $('carrierInput').value.trim();
+        if (!carrier) {
+          showStatus('Carrier Name tidak boleh kosong.', true);
+          return;
+        }
+
+        clearOldResult();
+        resultSection.classList.remove('active');
+        setLoading(true);
+        showStatus('Menghubungi server IQC Generator...');
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+        try {
+          const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              messageText,
+              time,
+              batteryPercentage: battery,
+              carrierName: carrier,
+              emojiStyle: $('emojiStyleInput').value
+            }),
+            signal: controller.signal
+          });
+
+          const contentType = (response.headers.get('content-type') || '').toLowerCase();
+          if (!response.ok) {
+            let message = 'Server gagal membuat gambar. Coba lagi nanti.';
+            if (contentType.includes('application/json')) {
+              const errorData = await response.json().catch(() => ({}));
+              if (errorData && errorData.error) message = errorData.error;
+            }
+            throw new Error(message);
+          }
+          if (!contentType.startsWith('image/')) {
+            throw new Error('Server tidak mengembalikan file gambar yang valid.');
+          }
+
+          const blob = await response.blob();
+          if (!blob.size || !blob.type.startsWith('image/')) {
+            throw new Error('Gambar dari server kosong atau formatnya tidak valid.');
+          }
+
+          const objectUrl = URL.createObjectURL(blob);
+          const imageLoaded = await new Promise((resolve) => {
+            const probe = new Image();
+            probe.onload = () => resolve(true);
+            probe.onerror = () => resolve(false);
+            probe.src = objectUrl;
+          });
+          if (!imageLoaded) {
+            URL.revokeObjectURL(objectUrl);
+            throw new Error('File diterima, tetapi tidak dapat dibaca sebagai gambar.');
+          }
+
+          state.imageUrl = objectUrl;
+          state.imageBlob = blob;
+          resultImage.src = objectUrl;
+          resultImageWrap.classList.add('active');
+          downloadBtn.disabled = false;
+          $('resultInfo').textContent = `Gambar berhasil dibuat · ${(blob.size / 1024).toFixed(1)} KB`;
+          resultSection.classList.add('active');
+          showStatus('Berhasil! Gambar IQC sudah siap diunduh.');
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (error) {
+          if (error.name === 'AbortError') {
+            showStatus('Permintaan terlalu lama. Periksa koneksi lalu coba lagi.', true);
+          } else {
+            showStatus(error.message || 'Terjadi kesalahan saat membuat gambar.', true);
+          }
+        } finally {
+          clearTimeout(timeoutId);
+          setLoading(false);
+        }
+      }
+
+      generateBtn.addEventListener('click', generateIQC);
+      $('generateAgainBtn').addEventListener('click', generateIQC);
+      downloadBtn.addEventListener('click', () => {
+        if (!state.imageUrl || !state.imageBlob) return;
+        const link = document.createElement('a');
+        link.href = state.imageUrl;
+        link.download = `iqc-kyzen-${Date.now()}.${(state.imageBlob.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      });
+
+      window.addEventListener('beforeunload', () => {
+        if (state.imageUrl) URL.revokeObjectURL(state.imageUrl);
+      });
+    })();
+  </script>
+</body>
+</html>
