@@ -976,7 +976,7 @@
     }
   
     .iqc-embed-shell { width: 100%; max-width: 100%; overflow: hidden; }
-    .iqc-embed-frame { display: block; width: 100%; height: calc(100vh - 108px); min-height: 780px; border: 0; border-radius: 18px; background: #090909; }
+    .iqc-embed-frame { position: relative; z-index: 1; display: block; width: 100%; height: calc(100vh - 108px); min-height: 780px; border: 0; border-radius: 18px; background: #090909; pointer-events: auto; }
     @media (max-width: 640px) { .iqc-embed-frame { height: calc(100vh - 88px); min-height: 760px; border-radius: 12px; } }
   </style>
 </head>
@@ -1952,6 +1952,10 @@
       ComparisonModule.init();
       EnhancementModule.init();
       BackgroundAudioModule.init();
+      // Pada awal web, hanya audio Home/HD yang boleh aktif.
+      document.querySelectorAll('.iqc-embed-frame').forEach((frame) => {
+        try { frame.contentWindow.postMessage('zenhdin:pause-media', '*'); } catch (_) {}
+      });
     });
   </script>
 </body>
