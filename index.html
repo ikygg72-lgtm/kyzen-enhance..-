@@ -1318,6 +1318,48 @@
         font-size: 0.68rem;
       }
     }
+
+    /* KYZEN visual refinement: premium glass panels and clear controls */
+    .hero-header { margin-bottom: 26px; }
+    .hero-title { letter-spacing: .025em; }
+    .hero-subtitle { max-width: 560px; margin: 8px auto 0; line-height: 1.7; }
+    .card {
+      background: linear-gradient(145deg, rgba(31,31,35,.88), rgba(15,15,17,.96));
+      border: 1px solid rgba(235,235,245,.15);
+      box-shadow: 0 14px 36px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.045);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .card-header { margin-bottom: 18px; }
+    .card-title { color: #ededf1; letter-spacing: .075em; }
+    .form-label { color: #d0d0d8; font-weight: 600; }
+    .upload-zone { border: 1px dashed rgba(235,235,245,.3); background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); }
+    .upload-zone:hover, .upload-zone.drag-over { background: rgba(255,255,255,.075); }
+    .btn-primary, .btn-secondary, .upload-action-btn, .nav-item, .contact-row,
+    .hamburger-btn, .sidebar-close-btn, .downloader-audio-toggle-btn,
+    .downloader-enable-audio-btn, .banner-audio-btn {
+      border: 1px solid rgba(255,255,255,.2);
+      background: linear-gradient(135deg,rgba(255,255,255,.16),rgba(160,160,175,.055));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 22px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .btn-primary:hover:not(:disabled), .btn-secondary:hover:not(:disabled) { background: linear-gradient(135deg,rgba(255,255,255,.23),rgba(160,160,175,.1)); }
+    .info-box { background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); border-color: rgba(255,255,255,.12); }
+    .downloader-card { border-color: rgba(235,235,245,.2); }
+    .downloader-result-preview { padding: 12px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); }
+    .downloader-thumb-box { box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+    .downloader-video-title { font-size: 1rem; }
+    .downloader-quality-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+    .quality-option-btn { min-width:0; width:100%; min-height:76px; padding:12px; border-radius:14px; text-align:left; color:var(--text-primary); border:1px solid rgba(255,255,255,.16); background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025)); box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 18px rgba(0,0,0,.18); transition:all .18s ease; }
+    .quality-option-btn:hover { border-color:rgba(255,255,255,.34); transform:translateY(-1px); }
+    .quality-option-btn.active { border-color:rgba(230,230,255,.62); background:linear-gradient(135deg,rgba(230,230,245,.22),rgba(150,150,175,.09)); box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.24); }
+    .quality-option-title { display:block; font-size:.9rem; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
+    .quality-option-desc { display:block; margin-top:5px; font-size:.72rem; line-height:1.4; color:var(--text-secondary); }
+    .quality-select-accessible { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+    .downloader-download-btn { min-height:48px; }
+    .model-spec-note { color:var(--text-secondary); }
+    .site-footer { letter-spacing:.025em; }
+    @media(max-width:540px) { .downloader-quality-options { grid-template-columns:1fr; } .quality-option-btn { min-height:68px; } .downloader-result-preview { padding:10px; } }
+
   </style>
 </head>
 <body>
@@ -1542,7 +1584,7 @@
         </div>
 
         <div class="form-group">
-          <label for="aiModelSelect" class="form-label">Pilih Model HitPaw API</label>
+          <label for="aiModelSelect" class="form-label">Pilih Mode Peningkatan</label>
           <div class="select-wrapper">
             <select id="aiModelSelect" class="model-select">
               <option value="general_2x" data-scale="2">General 2x</option>
@@ -1555,7 +1597,7 @@
           </div>
 
           <div class="model-spec-note">
-            <span>API parameter: <code class="model-code-tag" id="selectedModelCode">model_name: "general_2x"</code></span>
+            <span>Mode pemrosesan</span>
             <span id="selectedScaleLabel">Upscale: 2x</span>
           </div>
         </div>
@@ -1574,7 +1616,7 @@
       <div class="card result-section" id="resultSection">
         <div class="card-header">
           <h2 class="card-title">3. Enhancement Result</h2>
-          <span class="sim-badge">HitPaw AI</span>
+          <span class="sim-badge">SELESAI</span>
         </div>
 
         <!-- Comparison View Switcher (Mobile Friendly) -->
@@ -1627,12 +1669,12 @@
             <div class="info-box-value" id="metaOutputRes">-</div>
           </div>
           <div class="info-box">
-            <div class="info-box-label">Selected HitPaw Model</div>
+            <div class="info-box-label">Mode Peningkatan</div>
             <div class="info-box-value" id="metaUsedModel">-</div>
           </div>
           <div class="info-box">
             <div class="info-box-label">Processing Mode</div>
-            <div class="info-box-value">HitPaw AI Enhancement</div>
+            <div class="info-box-value">Peningkatan Foto</div>
           </div>
         </div>
 
@@ -1654,10 +1696,10 @@
       <div class="hero-header downloader-hero-header">
         <div class="downloader-identity-badge" aria-hidden="true">
           <span class="downloader-badge-dot"></span>
-          <span>TIKTOK MEDIA EXTRACTOR</span>
+          <span>TIKTOK DOWNLOADER</span>
         </div>
         <h1 id="downloader-heading" class="hero-title">TIKTOK VIDEO DOWNLOADER</h1>
-        <p class="hero-subtitle">Download TikTok videos cleanly in high quality.</p>
+        <p class="hero-subtitle">Simpan video dan foto TikTok dengan mudah.</p>
       </div>
 
       <!-- DOWNLOADER VIDEO BANNER (16:9, AUTOPLAY, LOOP, PLAYSINLINE, NATIVE AUDIO) -->
@@ -1762,7 +1804,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="5 3 19 12 5 21 5 3"></polygon>
           </svg>
-          <span>PROCESS</span>
+          <span>Proses Tautan</span>
         </button>
 
         <!-- Loading Indicator -->
@@ -1807,9 +1849,12 @@
         <div class="form-group downloader-quality-group">
           <label for="downloader-quality-select" class="form-label">Pilih Media / Kualitas</label>
           <div class="select-wrapper">
-            <select id="downloader-quality-select" class="model-select downloader-quality-select" disabled>
+            <select id="downloader-quality-select" class="model-select downloader-quality-select quality-select-accessible" disabled aria-label="Pilih media atau kualitas">
               <option value="">Belum ada opsi kualitas</option>
             </select>
+            <div id="downloader-quality-options" class="downloader-quality-options" role="group" aria-label="Pilihan media dan kualitas">
+              <div class="downloader-input-hint">Pilihan media akan muncul setelah tautan diproses.</div>
+            </div>
             <span class="select-chevron" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"/>
@@ -1884,7 +1929,7 @@
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
     </svg>
-    <span>TAP TO ENABLE SOUND</span>
+    <span>Aktifkan Suara</span>
   </button>
 
   <!-- ========================================================================
@@ -1892,7 +1937,7 @@
        ======================================================================== -->
   <footer class="site-footer">
     <div class="footer-brand">KYZEN ENHANCE</div>
-    <div>WEB HD ZENHDIN CRATE BY KYZEN</div>
+    <div>Dirancang untuk pengalaman yang praktis dan nyaman.</div>
   </footer>
 
   <!-- ========================================================================
@@ -2139,7 +2184,7 @@
         AppState.selectedModel = modelName;
         AppState.selectedScale = scale;
 
-        modelCodeDisplay.textContent = `model_name: "${modelName}"`;
+        if (modelCodeDisplay) modelCodeDisplay.textContent = `model_name: "${modelName}"`;
         scaleLabelDisplay.textContent = `Upscale: ${scale}x`;
       }
 
@@ -2308,7 +2353,7 @@
           return;
         }
 
-        setLoadingState(true, 'Mengunggah foto ke HitPaw...');
+        setLoadingState(true, 'Menyiapkan foto untuk diproses...');
         resultSection.classList.remove('active');
 
         try {
@@ -2317,7 +2362,7 @@
           formData.append('model_name', AppState.selectedModel);
 
           const task = await requestHitPawBackend(formData);
-          if (!task.job_id) throw new Error('HitPaw tidak memberikan ID tugas.');
+          if (!task.job_id) throw new Error('Proses foto belum dapat dimulai.');
 
           let completed = false;
           let resultUrl = '';
@@ -2328,10 +2373,10 @@
 
             const statusResponse = await fetch(`/api/status?job_id=${encodeURIComponent(task.job_id)}`);
             const statusData = await statusResponse.json().catch(() => ({}));
-            if (!statusResponse.ok) throw new Error(statusData.error || 'Gagal memeriksa status HitPaw.');
+            if (!statusResponse.ok) throw new Error(statusData.error || 'Gagal memeriksa proses foto.');
 
             if (statusData.status === 'ERROR') {
-              throw new Error(statusData.error || 'HitPaw gagal memproses foto.');
+              throw new Error(statusData.error || 'Foto gagal diproses.');
             }
             if (statusData.status === 'COMPLETED' && statusData.res_url) {
               completed = true;
@@ -2371,7 +2416,7 @@
           ComparisonModule.setCompareMode('split');
           ComparisonModule.setSliderPosition(50);
 
-          statusBanner.textContent = 'Selesai! Foto berhasil ditingkatkan oleh HitPaw AI.';
+          statusBanner.textContent = 'Selesai! Foto berhasil ditingkatkan.';
           statusBanner.className = 'status-banner active';
           resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
@@ -2824,11 +2869,39 @@
 
         if (qualitySelect) {
           qualitySelect.innerHTML = '';
+          const qualityOptions = document.getElementById('downloader-quality-options');
+          if (qualityOptions) qualityOptions.innerHTML = '';
           qualities.forEach((item, idx) => {
+            const label = String(item.label || `Media ${idx + 1}`);
             const option = document.createElement('option');
             option.value = String(idx);
-            option.textContent = item.label || `Quality ${idx + 1}`;
+            option.textContent = label;
             qualitySelect.appendChild(option);
+
+            if (qualityOptions) {
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = `quality-option-btn${idx === 0 ? ' active' : ''}`;
+              button.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+              const title = document.createElement('span');
+              title.className = 'quality-option-title';
+              title.textContent = label;
+              const desc = document.createElement('span');
+              desc.className = 'quality-option-desc';
+              const resolution = label.match(/(?:2160|1440|1080|720|540|480|360|240)p/i);
+              desc.textContent = resolution ? `Resolusi ${resolution[0]} · Video` : (/audio|mp3|music/i.test(label) ? 'Audio saja' : (/photo|foto|image|gambar/i.test(label) ? 'Foto slideshow' : 'Varian video yang tersedia'));
+              button.append(title, desc);
+              button.addEventListener('click', () => {
+                qualitySelect.value = String(idx);
+                qualitySelect.dispatchEvent(new Event('change', { bubbles: true }));
+                qualityOptions.querySelectorAll('.quality-option-btn').forEach((el) => {
+                  const active = el === button;
+                  el.classList.toggle('active', active);
+                  el.setAttribute('aria-pressed', active ? 'true' : 'false');
+                });
+              });
+              qualityOptions.appendChild(button);
+            }
           });
           qualitySelect.disabled = false;
         }
@@ -3013,6 +3086,11 @@
         return data;
       });
       TiktokDownloaderModule.init();
+      const requestedView = new URLSearchParams(window.location.search).get('view');
+      if (requestedView === 'downloader' || requestedView === 'home' || requestedView === 'about') {
+        const target = document.querySelector(`[data-nav-target="${requestedView}"]`);
+        if (target) target.click();
+      }
     });
   </script>
 </body>
