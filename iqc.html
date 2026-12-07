@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#070708" />
-  <meta name="description" content="IQC Generator by Kyzen — Create your iPhone chat image." />
-  <title>IQC Generator — Create your iPhone Chat</title>
+  <meta name="description" content="IQC Generator by Kyzen — Buat gambar percakapan dengan tampilan iPhone." />
+  <title>IQC Generator — Buat gambar percakapan iPhone</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -918,6 +918,21 @@
         font-size: 0.68rem;
       }
     }
+
+    /* KYZEN IQC refinement: coordinated premium glass interface */
+    .hero-header { margin-bottom:26px; }
+    .hero-title { letter-spacing:.025em; }
+    .hero-subtitle { max-width:560px; margin:8px auto 0; line-height:1.7; }
+    .card { background:linear-gradient(145deg,rgba(31,31,35,.9),rgba(15,15,17,.97)); border:1px solid rgba(235,235,245,.16); box-shadow:0 14px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.045); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); }
+    .card-header { margin-bottom:18px; }
+    .card-title { color:#ededf1; letter-spacing:.075em; }
+    .form-label { color:#d0d0d8; font-weight:600; }
+    .input-field, .iqc-textarea, .select-field { border-color:rgba(235,235,245,.18)!important; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important; }
+    .btn-primary, .btn-secondary, .nav-item, .contact-row, .hamburger-btn, .sidebar-close-btn, .banner-audio-btn { border:1px solid rgba(255,255,255,.2); background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(160,160,175,.055)); box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.22); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .iqc-result-image { border-radius:16px; box-shadow:0 14px 32px rgba(0,0,0,.3); }
+    .config-status-pill { border-color:rgba(255,255,255,.18)!important; background:rgba(255,255,255,.07)!important; }
+    .site-footer { letter-spacing:.025em; }
+
   </style>
 </head>
 <body>
@@ -1014,12 +1029,17 @@
 
     <!-- C. NAVIGASI MENU -->
     <nav class="sidebar-nav" aria-label="Menu Utama">
-      <a href="index.html" class="nav-item glass-silver-btn" aria-label="Kembali ke menu utama ZenHDIN">
+      <a href="index.html?view=home" class="nav-item glass-silver-btn" aria-label="Buka menu utama KYZEN ENHANCE">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5"></path>
           <path d="m12 19-7-7 7-7"></path>
         </svg>
-        <span>Kembali ke ZenHDIN</span>
+        <span>AI Photo Enhancer</span>
+      </a>
+
+      <a href="index.html?view=downloader" class="nav-item glass-silver-btn" aria-label="Buka TikTok Downloader">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>TikTok Downloader</span>
       </a>
 
       <button type="button" class="nav-item glass-silver-btn active" data-nav-target="home">
@@ -1085,7 +1105,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">1. Create Your IQC</h2>
+          <h2 class="card-title">1. Buat Gambar Percakapan</h2>
           <span class="config-status-pill configured"><span class="status-dot"></span><span>Ready</span></span>
         </div>
 
@@ -1132,7 +1152,7 @@
               <span class="select-chevron" aria-hidden="true">⌄</span>
             </div>
           </div>
-          <p class="small-note">Pengaturan lanjutan dikirim ke API utama. API cadangan hanya menerima teks sesuai dukungan API-nya.</p>
+          <p class="small-note">Pengaturan lanjutan akan diterapkan sesuai fitur yang tersedia.</p>
         </div>
 
         <button type="button" class="btn-primary glass-silver-btn" id="generateBtn">
@@ -1176,15 +1196,15 @@
 
     <section id="view-about" class="view-section" aria-labelledby="aboutHeading">
       <div class="hero-header">
-        <h1 id="aboutHeading" class="hero-title">ABOUT IQC GENERATOR</h1>
+        <h1 id="aboutHeading" class="hero-title">TENTANG IQC GENERATOR</h1>
         <p class="hero-subtitle">Create iPhone-style quoted chat images with ease.</p>
       </div>
       <div class="card">
         <div class="card-header"><h2 class="card-title">Tentang Website</h2></div>
         <ul class="about-list">
           <li><strong>IQC Generator</strong> adalah website untuk mengubah teks menjadi gambar bergaya iPhone Quoted Chat.</li>
-          <li>Masukkan pesan, sesuaikan pengaturan tampilan, lalu generate untuk mendapatkan gambar dari layanan API.</li>
-          <li>Hasil gambar berasal dari API, bukan gambar contoh atau simulasi frontend.</li>
+          <li>Masukkan pesan, sesuaikan pengaturan tampilan, lalu buat gambar untuk melihat hasilnya.</li>
+          <li>Hasil gambar dibuat melalui layanan pemrosesan yang tersedia.</li>
         </ul>
       </div>
       <div class="card">
