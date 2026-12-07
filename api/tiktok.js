@@ -66,6 +66,14 @@ module.exports = async (req, res) => {
     });
   } catch (error) {
     console.error('KYZEN TIKTOK DOWNLOADER:', error);
-    return res.status(502).json({ error: error.message || 'Gagal memproses video TikTok.' });
+    const message =
+      typeof error === 'string' ? error :
+      typeof error?.message === 'string' ? error.message :
+      error && typeof error === 'object' ? JSON.stringify(error) :
+      'Gagal memproses video TikTok.';
+
+    return res.status(502).json({
+      error: message || 'Gagal memproses video TikTok.'
+    });
   }
 };
