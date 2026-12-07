@@ -974,6 +974,344 @@
         padding: 7px 11px;
       }
     }
+
+    /* ==========================================================================
+       12. TIKTOK VIDEO DOWNLOADER VIEW (ISOLATED SCOPED STYLES)
+       ========================================================================== */
+    .downloader-view .downloader-hero-header {
+      position: relative;
+    }
+
+    .downloader-identity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(161, 161, 170, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--accent-silver);
+      text-transform: uppercase;
+    }
+
+    .downloader-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25F4EE, #FE2C55);
+      box-shadow: 0 0 8px rgba(37, 244, 238, 0.55);
+    }
+
+    .downloader-banner-wrap {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 180px;
+      max-height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      visibility: visible;
+      opacity: 1;
+      background-color: var(--bg-card);
+      border-color: rgba(244, 244, 245, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .downloader-banner-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    .downloader-banner-status {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background-color: rgba(12, 12, 14, 0.78);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      pointer-events: none;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    .downloader-banner-status.visible {
+      display: flex;
+    }
+
+    .downloader-banner-status.error {
+      color: #fca5a5;
+    }
+
+    .downloader-banner-overlay-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .downloader-audio-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.72);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .downloader-enable-audio-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 12, 14, 0.82);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .downloader-enable-audio-btn.visible {
+      display: inline-flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .downloader-enable-audio-btn:active:not(:disabled) {
+      transform: translateX(-50%) scale(0.975);
+    }
+
+    .downloader-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(26, 26, 29, 0.92) 0%, rgba(20, 20, 22, 0.98) 100%);
+      border-color: rgba(228, 228, 231, 0.18);
+    }
+
+    .downloader-card-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--accent-silver);
+    }
+
+    .downloader-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .downloader-input-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .downloader-url-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-silver);
+      border-radius: var(--radius-md);
+      padding: 12px 38px 12px 38px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .downloader-url-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .downloader-url-input:focus {
+      outline: none;
+      border-color: var(--accent-silver);
+      box-shadow: 0 0 0 3px rgba(228, 228, 231, 0.08);
+    }
+
+    .downloader-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .downloader-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .downloader-clear-btn:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--text-primary);
+    }
+
+    .downloader-input-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .downloader-loading-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-silver);
+      font-size: 0.82rem;
+      color: var(--accent-silver);
+    }
+
+    .downloader-loading-box.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .downloader-ready-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      color: #86efac;
+    }
+
+    .downloader-result-preview {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .downloader-thumb-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 12;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .downloader-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .downloader-duration-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background-color: rgba(9, 9, 9, 0.82);
+      border: 1px solid var(--border-silver);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .downloader-video-details {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .downloader-video-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .downloader-meta-grid {
+      margin-top: 2px;
+    }
+
+    .downloader-quality-group {
+      margin-top: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .downloader-result-preview {
+        grid-template-columns: 1fr;
+      }
+
+      .downloader-thumb-box {
+        max-height: 260px;
+        aspect-ratio: 16 / 10;
+      }
+
+      .downloader-audio-toggle-btn {
+        padding: 5px 9px;
+        font-size: 0.68rem;
+      }
+
+      .downloader-enable-audio-btn {
+        padding: 7px 12px;
+        font-size: 0.68rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1081,6 +1419,15 @@
         </svg>
         <span>IQC Generator</span>
       </a>
+
+      <button type="button" class="nav-item glass-silver-btn downloader-nav-item" data-nav-target="downloader" aria-label="Buka TikTok Video Downloader">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>TikTok Downloader</span>
+      </button>
 
       <button type="button" class="nav-item glass-silver-btn" data-nav-target="about">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1295,7 +1642,189 @@
     </section>
 
     <!-- ======================================================================
-         VIEW 2: ABOUT
+         VIEW 2: TIKTOK VIDEO DOWNLOADER
+         ====================================================================== -->
+    <section id="downloader-view" class="view-section downloader-view" aria-labelledby="downloader-heading">
+      <div class="hero-header downloader-hero-header">
+        <div class="downloader-identity-badge" aria-hidden="true">
+          <span class="downloader-badge-dot"></span>
+          <span>TIKTOK MEDIA EXTRACTOR</span>
+        </div>
+        <h1 id="downloader-heading" class="hero-title">TIKTOK VIDEO DOWNLOADER</h1>
+        <p class="hero-subtitle">Download TikTok videos cleanly in high quality.</p>
+      </div>
+
+      <!-- DOWNLOADER VIDEO BANNER (16:9, AUTOPLAY, LOOP, PLAYSINLINE, NATIVE AUDIO) -->
+      <div class="video-banner-wrap downloader-banner-wrap">
+        <video
+          id="downloader-banner-video"
+          class="video-banner downloader-banner-video"
+          src="https://videotourl.com/videos/1796627299853-9218b82e-0ed6-4dcd-8859-c5b6df102d05.mp4"
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+          disablepictureinpicture
+          controlslist="nodownload nofullscreen noremoteplayback"
+        ></video>
+
+        <!-- Video Load / Error Status Overlay -->
+        <div id="downloader-banner-status" class="downloader-banner-status" role="status" aria-live="polite"></div>
+
+        <!-- Mute / Unmute Toggle Control -->
+        <div class="downloader-banner-overlay-top">
+          <button
+            type="button"
+            id="downloader-audio-toggle-btn"
+            class="downloader-audio-toggle-btn glass-silver-btn"
+            aria-label="Aktifkan atau nonaktifkan suara banner"
+            aria-pressed="false"
+          >
+            <svg id="downloader-audio-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="downloader-audio-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="downloader-audio-toggle-label">Muted</span>
+          </button>
+        </div>
+
+        <!-- Autoplay Fallback Activation Button -->
+        <button
+          type="button"
+          id="downloader-enable-audio-btn"
+          class="downloader-enable-audio-btn glass-silver-btn"
+          aria-label="Tap to Enable Audio"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Tap to Enable Audio</span>
+        </button>
+      </div>
+
+      <!-- Input URL & Process Card -->
+      <div class="card downloader-card">
+        <div class="card-header">
+          <h2 class="card-title">1. Input TikTok URL</h2>
+          <span class="downloader-card-tag">MP4 / HD</span>
+        </div>
+
+        <div class="form-group">
+          <label for="tiktok-url-input" class="form-label">Masukkan Tautan Video TikTok</label>
+          <div class="downloader-input-group">
+            <span class="downloader-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </span>
+            <input
+              type="url"
+              id="tiktok-url-input"
+              class="downloader-url-input"
+              placeholder="https://www.tiktok.com/@username/video/..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Input URL TikTok"
+            />
+            <button
+              type="button"
+              id="downloader-clear-btn"
+              class="downloader-clear-btn"
+              aria-label="Hapus URL"
+              title="Hapus URL"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <p class="downloader-input-hint">Mendukung tautan tiktok.com, vt.tiktok.com, dan vm.tiktok.com.</p>
+        </div>
+
+        <button type="button" id="downloader-process-btn" class="btn-primary glass-silver-btn downloader-process-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>PROCESS</span>
+        </button>
+
+        <!-- Loading Indicator -->
+        <div id="downloader-loading-box" class="downloader-loading-box" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="downloader-loading-text">Memproses tautan video TikTok...</span>
+        </div>
+
+        <!-- Error Message Area -->
+        <div id="downloader-error-box" class="status-banner downloader-error-box" role="alert" aria-live="polite"></div>
+      </div>
+
+      <!-- Result Card (Hidden Before Process Succeeds) -->
+      <div class="card result-section downloader-result-section" id="downloader-result-section" aria-live="polite">
+        <div class="card-header">
+          <h2 class="card-title">2. Media Result</h2>
+          <span class="downloader-ready-badge">READY</span>
+        </div>
+
+        <div class="downloader-result-preview">
+          <div class="downloader-thumb-box">
+            <img id="downloader-thumbnail" alt="Thumbnail video TikTok" />
+            <span class="downloader-duration-pill" id="downloader-duration">00:00</span>
+          </div>
+
+          <div class="downloader-video-details">
+            <h3 class="downloader-video-title" id="downloader-video-title">-</h3>
+
+            <div class="info-grid downloader-meta-grid">
+              <div class="info-box">
+                <div class="info-box-label">Creator</div>
+                <div class="info-box-value" id="downloader-creator-name">-</div>
+              </div>
+              <div class="info-box">
+                <div class="info-box-label">Duration</div>
+                <div class="info-box-value" id="downloader-duration-meta">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group downloader-quality-group">
+          <label for="downloader-quality-select" class="form-label">Pilih Media / Kualitas</label>
+          <div class="select-wrapper">
+            <select id="downloader-quality-select" class="model-select downloader-quality-select" disabled>
+              <option value="">Belum ada opsi kualitas</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <button type="button" id="downloader-download-btn" class="btn-secondary glass-silver-btn downloader-download-btn" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download Media</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: ABOUT
          ====================================================================== -->
     <section id="view-about" class="view-section" aria-labelledby="aboutHeading">
       <div class="hero-header">
@@ -1394,6 +1923,7 @@
       const navButtons = document.querySelectorAll('[data-nav-target]');
       const viewSections = {
         home: document.getElementById('view-home'),
+        downloader: document.getElementById('downloader-view'),
         about: document.getElementById('view-about')
       };
 
@@ -1421,6 +1951,30 @@
         document.querySelectorAll('.sidebar-nav .nav-item').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.navTarget === targetKey);
         });
+
+        // Coordinate media & audio strictly based on the active view
+        if (targetKey === 'home') {
+          if (typeof DownloaderAudioModule !== 'undefined') {
+            DownloaderAudioModule.stop();
+          }
+          if (typeof BackgroundAudioModule !== 'undefined') {
+            BackgroundAudioModule.resume();
+          }
+        } else if (targetKey === 'downloader') {
+          if (typeof BackgroundAudioModule !== 'undefined') {
+            BackgroundAudioModule.pause();
+          }
+          if (typeof DownloaderAudioModule !== 'undefined') {
+            DownloaderAudioModule.start();
+          }
+        } else {
+          if (typeof DownloaderAudioModule !== 'undefined') {
+            DownloaderAudioModule.stop();
+          }
+          if (typeof BackgroundAudioModule !== 'undefined') {
+            BackgroundAudioModule.pause();
+          }
+        }
 
         closeSidebar();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1831,28 +2385,33 @@
 
     /**
      * ========================================================================
-     * 7. SINGLETON BACKGROUND AUDIO & SILENT VIDEO BANNER MODULE
+     * 7. SINGLETON BACKGROUND AUDIO & SILENT VIDEO BANNER MODULE (HD MENU)
      * ========================================================================
      */
     const BackgroundAudioModule = (() => {
       const AUDIO_URL = 'https://videotourl.com/audio/1796555035841-4692db20-9633-4324-8b65-84ab9e30758f.mp3';
       const enableSoundBtn = document.getElementById('enableSoundBtn');
       const heroVideo = document.getElementById('heroVideoBanner');
+      const homeView = document.getElementById('view-home');
 
       let audioInstance = null;
       let initialized = false;
+
+      function isHomeActive() {
+        return Boolean(homeView && homeView.classList.contains('active'));
+      }
 
       function keepVideoSilent() {
         if (!heroVideo) return;
         heroVideo.muted = true;
         heroVideo.volume = 0;
-        if (heroVideo.paused) {
+        if (heroVideo.paused && isHomeActive()) {
           heroVideo.play().catch(() => {});
         }
       }
 
       function attemptPlayAudio() {
-        if (!audioInstance) return;
+        if (!audioInstance || !isHomeActive()) return;
         audioInstance.muted = false;
         audioInstance.volume = 0.5;
 
@@ -1865,11 +2424,29 @@
               }
             })
             .catch(() => {
-              if (enableSoundBtn) {
+              if (enableSoundBtn && isHomeActive()) {
                 enableSoundBtn.classList.add('visible');
               }
             });
         }
+      }
+
+      function pause() {
+        if (audioInstance && !audioInstance.paused) {
+          audioInstance.pause();
+        }
+        if (enableSoundBtn) {
+          enableSoundBtn.classList.remove('visible');
+        }
+        if (heroVideo && !heroVideo.paused) {
+          heroVideo.pause();
+        }
+      }
+
+      function resume() {
+        if (!isHomeActive()) return;
+        keepVideoSilent();
+        attemptPlayAudio();
       }
 
       function init() {
@@ -1892,12 +2469,493 @@
         }
       }
 
-      return { init };
+      return { init, pause, resume };
     })();
 
     /**
      * ========================================================================
-     * 8. INITIALIZE APPLICATION
+     * 8. DOWNLOADER ISOLATED BANNER & NATIVE VIDEO AUDIO MODULE
+     * ========================================================================
+     */
+    const DownloaderAudioModule = (() => {
+      const downloaderView = document.getElementById('downloader-view');
+      const downloaderVideo = document.getElementById('downloader-banner-video');
+      const bannerStatus = document.getElementById('downloader-banner-status');
+      const audioToggleBtn = document.getElementById('downloader-audio-toggle-btn');
+      const audioToggleLabel = document.getElementById('downloader-audio-toggle-label');
+      const audioIconOn = document.getElementById('downloader-audio-icon-on');
+      const audioIconOff = document.getElementById('downloader-audio-icon-off');
+      const enableAudioBtn = document.getElementById('downloader-enable-audio-btn');
+
+      let isDownloaderActive = false;
+      let userExplicitlyMuted = false;
+
+      function showBannerStatus(message, isError = false) {
+        if (!bannerStatus) return;
+        bannerStatus.textContent = message;
+        bannerStatus.classList.add('visible');
+        bannerStatus.classList.toggle('error', isError);
+      }
+
+      function hideBannerStatus() {
+        if (!bannerStatus) return;
+        bannerStatus.textContent = '';
+        bannerStatus.classList.remove('visible', 'error');
+      }
+
+      function updateToggleUI(isUnmuted) {
+        if (!audioToggleBtn) return;
+        audioToggleBtn.setAttribute('aria-pressed', isUnmuted ? 'true' : 'false');
+        if (audioToggleLabel) {
+          audioToggleLabel.textContent = isUnmuted ? 'Sound On' : 'Muted';
+        }
+        if (audioIconOn) {
+          audioIconOn.style.display = isUnmuted ? 'inline' : 'none';
+        }
+        if (audioIconOff) {
+          audioIconOff.style.display = isUnmuted ? 'none' : 'inline';
+        }
+      }
+
+      function playMutedFallback() {
+        if (!downloaderVideo || !isDownloaderActive) return;
+        downloaderVideo.muted = true;
+        updateToggleUI(false);
+
+        const mutedPromise = downloaderVideo.play();
+        if (mutedPromise !== undefined) {
+          mutedPromise
+            .then(() => {
+              if (!userExplicitlyMuted && enableAudioBtn && isDownloaderActive) {
+                enableAudioBtn.classList.add('visible');
+              }
+            })
+            .catch(() => {
+              if (enableAudioBtn && isDownloaderActive) {
+                enableAudioBtn.classList.add('visible');
+              }
+            });
+        }
+      }
+
+      function start() {
+        if (!downloaderVideo) return;
+        isDownloaderActive = true;
+
+        // Ensure HD audio is strictly paused before starting Downloader media
+        if (typeof BackgroundAudioModule !== 'undefined') {
+          BackgroundAudioModule.pause();
+        }
+
+        downloaderVideo.playsInline = true;
+        downloaderVideo.loop = true;
+
+        if (!downloaderVideo.paused) return;
+
+        // Load only metadata initially; let the browser buffer the stream as needed.
+        if (downloaderVideo.readyState === 0) {
+          showBannerStatus('Memuat banner video...');
+          downloaderVideo.load();
+        }
+
+        // Muted autoplay is more reliable on mobile browsers. Sound is enabled only
+        // after a direct user tap on the sound control.
+        if (userExplicitlyMuted && enableAudioBtn) {
+          enableAudioBtn.classList.remove('visible');
+        }
+        playMutedFallback();
+      }
+
+      function stop() {
+        isDownloaderActive = false;
+        if (downloaderVideo) {
+          downloaderVideo.pause();
+          downloaderVideo.muted = true;
+        }
+        updateToggleUI(false);
+        if (enableAudioBtn) {
+          enableAudioBtn.classList.remove('visible');
+        }
+      }
+
+      function enableSoundManually() {
+        if (!downloaderVideo || !isDownloaderActive) return;
+
+        if (typeof BackgroundAudioModule !== 'undefined') {
+          BackgroundAudioModule.pause();
+        }
+
+        userExplicitlyMuted = false;
+        downloaderVideo.muted = false;
+        downloaderVideo.volume = 0.75;
+
+        const playPromise = downloaderVideo.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              updateToggleUI(true);
+              if (enableAudioBtn) {
+                enableAudioBtn.classList.remove('visible');
+              }
+            })
+            .catch(() => {
+              updateToggleUI(false);
+              if (enableAudioBtn) {
+                enableAudioBtn.classList.add('visible');
+              }
+            });
+        }
+      }
+
+      function toggleSound() {
+        if (!downloaderVideo || !isDownloaderActive) return;
+
+        if (downloaderVideo.muted || downloaderVideo.paused) {
+          enableSoundManually();
+        } else {
+          userExplicitlyMuted = true;
+          downloaderVideo.muted = true;
+          updateToggleUI(false);
+          if (enableAudioBtn) {
+            enableAudioBtn.classList.remove('visible');
+          }
+        }
+      }
+
+      function init() {
+        if (downloaderVideo) {
+          downloaderVideo.muted = true;
+          downloaderVideo.volume = 0.75;
+          downloaderVideo.preload = 'metadata';
+        }
+        stop();
+
+        if (downloaderVideo) {
+          downloaderVideo.addEventListener('loadeddata', () => {
+            hideBannerStatus();
+          });
+
+          downloaderVideo.addEventListener('canplay', () => {
+            hideBannerStatus();
+          });
+
+          downloaderVideo.addEventListener('playing', hideBannerStatus);
+          downloaderVideo.addEventListener('waiting', () => {
+            if (isDownloaderActive) showBannerStatus('Menyiapkan video...');
+          });
+
+          downloaderVideo.addEventListener('error', () => {
+            showBannerStatus('Gagal memuat video banner Downloader. Periksa koneksi jaringan Anda.', true);
+            if (enableAudioBtn) {
+              enableAudioBtn.classList.remove('visible');
+            }
+          });
+
+          // Guard against accidental playback while Downloader view is hidden
+          downloaderVideo.addEventListener('play', () => {
+            const viewVisible = Boolean(downloaderView && downloaderView.classList.contains('active'));
+            if (!isDownloaderActive || !viewVisible) {
+              stop();
+            }
+          });
+        }
+
+        if (audioToggleBtn) {
+          audioToggleBtn.addEventListener('click', toggleSound);
+        }
+
+        if (enableAudioBtn) {
+          enableAudioBtn.addEventListener('click', enableSoundManually);
+        }
+      }
+
+      return { init, start, stop, enableSoundManually, toggleSound };
+    })();
+
+    /**
+     * ========================================================================
+     * 9. TIKTOK VIDEO DOWNLOADER UI MODULE (BACKEND INTEGRATION READY)
+     * ========================================================================
+     */
+    const TiktokDownloaderModule = (() => {
+      const urlInput = document.getElementById('tiktok-url-input');
+      const clearBtn = document.getElementById('downloader-clear-btn');
+      const processBtn = document.getElementById('downloader-process-btn');
+      const loadingBox = document.getElementById('downloader-loading-box');
+      const loadingText = document.getElementById('downloader-loading-text');
+      const errorBox = document.getElementById('downloader-error-box');
+      const resultSection = document.getElementById('downloader-result-section');
+      const thumbnailImg = document.getElementById('downloader-thumbnail');
+      const durationBadge = document.getElementById('downloader-duration');
+      const durationMeta = document.getElementById('downloader-duration-meta');
+      const videoTitleEl = document.getElementById('downloader-video-title');
+      const creatorNameEl = document.getElementById('downloader-creator-name');
+      const qualitySelect = document.getElementById('downloader-quality-select');
+      const downloadBtn = document.getElementById('downloader-download-btn');
+
+      const DEFAULT_PROCESS_HTML = processBtn ? processBtn.innerHTML : '';
+      let isProcessing = false;
+      let backendHandler = null;
+      let currentQualities = [];
+
+      function isValidTikTokUrl(rawValue) {
+        const trimmed = (rawValue || '').trim();
+        if (!trimmed) return false;
+
+        try {
+          const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+          const parsed = new URL(normalized);
+          return /(^|\.)tiktok\.com$/i.test(parsed.hostname);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function showError(message) {
+        if (!errorBox) return;
+        errorBox.textContent = message;
+        errorBox.className = 'status-banner downloader-error-box active error';
+      }
+
+      function clearError() {
+        if (!errorBox) return;
+        errorBox.textContent = '';
+        errorBox.className = 'status-banner downloader-error-box';
+      }
+
+      function setLoading(loading, message = 'Memproses tautan video TikTok...') {
+        isProcessing = loading;
+        if (processBtn) {
+          processBtn.disabled = loading;
+          processBtn.innerHTML = loading
+            ? `<span class="spinner" aria-hidden="true"></span><span>PROCESSING...</span>`
+            : DEFAULT_PROCESS_HTML;
+        }
+        if (loadingBox) {
+          loadingBox.classList.toggle('active', loading);
+        }
+        if (loadingText && message) {
+          loadingText.textContent = message;
+        }
+      }
+
+      function resetResult() {
+        currentQualities = [];
+        if (resultSection) {
+          resultSection.classList.remove('active');
+        }
+        if (thumbnailImg) {
+          thumbnailImg.removeAttribute('src');
+        }
+        if (durationBadge) {
+          durationBadge.textContent = '00:00';
+        }
+        if (durationMeta) {
+          durationMeta.textContent = '-';
+        }
+        if (videoTitleEl) {
+          videoTitleEl.textContent = '-';
+        }
+        if (creatorNameEl) {
+          creatorNameEl.textContent = '-';
+        }
+        if (qualitySelect) {
+          qualitySelect.innerHTML = '<option value="">Belum ada opsi kualitas</option>';
+          qualitySelect.disabled = true;
+        }
+        if (downloadBtn) {
+          downloadBtn.disabled = true;
+        }
+      }
+
+      /**
+       * Renders validated video metadata returned by the backend service.
+       * Expected payload:
+       * {
+       *   thumbnail: string,
+       *   title: string,
+       *   creator: string,
+       *   duration: string,
+       *   qualities: Array<{ label: string, url: string }>
+       * }
+       */
+      function renderResult(payload) {
+        if (!payload || typeof payload !== 'object') {
+          showError('Data hasil dari server tidak valid.');
+          return;
+        }
+
+        const qualities = Array.isArray(payload.qualities)
+          ? payload.qualities.filter((q) => q && typeof q.url === 'string' && q.url.trim() !== '')
+          : [];
+
+        if (qualities.length === 0) {
+          showError('Opsi kualitas video tidak tersedia dari server.');
+          return;
+        }
+
+        currentQualities = qualities;
+
+        if (thumbnailImg && payload.thumbnail) {
+          thumbnailImg.src = payload.thumbnail;
+        }
+        if (videoTitleEl) {
+          videoTitleEl.textContent = payload.title || 'TikTok Video';
+        }
+        if (creatorNameEl) {
+          creatorNameEl.textContent = payload.creator || '-';
+        }
+        if (durationBadge) {
+          durationBadge.textContent = payload.duration || '00:00';
+        }
+        if (durationMeta) {
+          durationMeta.textContent = payload.duration || '-';
+        }
+
+        if (qualitySelect) {
+          qualitySelect.innerHTML = '';
+          qualities.forEach((item, idx) => {
+            const option = document.createElement('option');
+            option.value = String(idx);
+            option.textContent = item.label || `Quality ${idx + 1}`;
+            qualitySelect.appendChild(option);
+          });
+          qualitySelect.disabled = false;
+        }
+
+        if (downloadBtn) {
+          downloadBtn.disabled = false;
+        }
+
+        if (resultSection) {
+          resultSection.classList.add('active');
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function setBackendHandler(handlerFn) {
+        if (typeof handlerFn === 'function') {
+          backendHandler = handlerFn;
+        }
+      }
+
+      async function handleProcessClick() {
+        if (isProcessing) return;
+
+        clearError();
+        resetResult();
+
+        const rawUrl = urlInput ? urlInput.value.trim() : '';
+        if (!rawUrl) {
+          showError('Silakan masukkan URL video TikTok terlebih dahulu.');
+          if (urlInput) urlInput.focus();
+          return;
+        }
+
+        if (!isValidTikTokUrl(rawUrl)) {
+          showError('URL tidak valid. Masukkan tautan video TikTok yang benar.');
+          if (urlInput) urlInput.focus();
+          return;
+        }
+
+        const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+
+        if (typeof backendHandler === 'function') {
+          setLoading(true, 'Memproses tautan video TikTok...');
+          try {
+            const data = await backendHandler(normalizedUrl);
+            renderResult(data);
+          } catch (err) {
+            showError((err && err.message) || 'Gagal memproses tautan video TikTok.');
+          } finally {
+            setLoading(false);
+          }
+          return;
+        }
+
+        // UI-only readiness notice when backend handler is not yet connected
+        setLoading(true, 'Memeriksa koneksi layanan downloader...');
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        setLoading(false);
+        showError('Layanan backend TikTok Downloader belum terhubung. UI siap diintegrasikan dengan backend.');
+      }
+
+      function handleDownloadClick() {
+        if (!qualitySelect || currentQualities.length === 0) return;
+        const selectedIndex = parseInt(qualitySelect.value, 10);
+        const chosen = currentQualities[selectedIndex];
+        if (!chosen || !chosen.url) {
+          showError('Silakan pilih kualitas video yang tersedia.');
+          return;
+        }
+
+        const link = document.createElement('a');
+        link.href = chosen.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.download = '';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function updateClearBtnVisibility() {
+        if (!clearBtn || !urlInput) return;
+        clearBtn.classList.toggle('visible', urlInput.value.trim().length > 0);
+      }
+
+      function init() {
+        resetResult();
+
+        if (urlInput) {
+          urlInput.addEventListener('input', () => {
+            updateClearBtnVisibility();
+            clearError();
+          });
+
+          urlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleProcessClick();
+            }
+          });
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            if (urlInput) {
+              urlInput.value = '';
+              urlInput.focus();
+            }
+            updateClearBtnVisibility();
+            clearError();
+            resetResult();
+          });
+        }
+
+        if (processBtn) {
+          processBtn.addEventListener('click', handleProcessClick);
+        }
+
+        if (downloadBtn) {
+          downloadBtn.addEventListener('click', handleDownloadClick);
+        }
+      }
+
+      return {
+        init,
+        setBackendHandler,
+        renderResult,
+        resetResult,
+        showError,
+        clearError,
+        setLoading
+      };
+    })();
+
+    /**
+     * ========================================================================
+     * 10. INITIALIZE APPLICATION
      * ========================================================================
      */
     document.addEventListener('DOMContentLoaded', () => {
@@ -1907,6 +2965,18 @@
       ComparisonModule.init();
       EnhancementModule.init();
       BackgroundAudioModule.init();
+      DownloaderAudioModule.init();
+      TiktokDownloaderModule.setBackendHandler(async (url) => {
+        const response = await fetch('/api/tiktok', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Downloader Error: ${response.status}`);
+        return data;
+      });
+      TiktokDownloaderModule.init();
     });
   </script>
 </body>
