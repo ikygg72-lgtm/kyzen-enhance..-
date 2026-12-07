@@ -2972,8 +2972,18 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ url })
         });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || `Downloader Error: ${response.status}`);
+        const data = await response.json().catch(async () => {
+          const raw = await response.text().catch(() => '');
+          return raw ? { error: raw } : {};
+        });
+        if (!response.ok) {
+          const detail = typeof data.error === 'string'
+            ? data.error
+            : data.error && typeof data.error === 'object'
+              ? (data.error.message || JSON.stringify(data.error))
+              : `Downloader Error: ${response.status}`;
+          throw new Error(detail || `Downloader Error: ${response.status}`);
+        }
         return data;
       });
       TiktokDownloaderModule.init();
