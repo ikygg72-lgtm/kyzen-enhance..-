@@ -2754,7 +2754,7 @@
           thumbnailImg.removeAttribute('src');
         }
         if (durationBadge) {
-          durationBadge.textContent = '00:00';
+          durationBadge.textContent = '--:--';
         }
         if (durationMeta) {
           durationMeta.textContent = '-';
@@ -2802,8 +2802,12 @@
 
         currentQualities = qualities;
 
-        if (thumbnailImg && payload.thumbnail) {
-          thumbnailImg.src = payload.thumbnail;
+        if (thumbnailImg) {
+          thumbnailImg.onload = () => { thumbnailImg.style.visibility = 'visible'; };
+          thumbnailImg.onerror = () => { thumbnailImg.style.visibility = 'hidden'; };
+          thumbnailImg.style.visibility = payload.thumbnail ? 'visible' : 'hidden';
+          if (payload.thumbnail) thumbnailImg.src = payload.thumbnail;
+          else thumbnailImg.removeAttribute('src');
         }
         if (videoTitleEl) {
           videoTitleEl.textContent = payload.title || 'TikTok Video';
@@ -2812,7 +2816,7 @@
           creatorNameEl.textContent = payload.creator || '-';
         }
         if (durationBadge) {
-          durationBadge.textContent = payload.duration || '00:00';
+          durationBadge.textContent = payload.duration || '--:--';
         }
         if (durationMeta) {
           durationMeta.textContent = payload.duration || '-';
@@ -2886,23 +2890,49 @@
         showError('Layanan backend TikTok Downloader belum terhubung. UI siap diintegrasikan dengan backend.');
       }
 
-      function handleDownloadClick() {
-        if (!qualitySelect || currentQualities.length === 0) return;
+      async function handleDownloadClick() {
+        if (!qualitySelect || currentQualities.length === 0 || downloadBtn?.disabled) return;
         const selectedIndex = parseInt(qualitySelect.value, 10);
         const chosen = currentQualities[selectedIndex];
         if (!chosen || !chosen.url) {
-          showError('Silakan pilih kualitas video yang tersedia.');
+          showError('Silakan pilih media yang tersedia.');
           return;
         }
 
-        const link = document.createElement('a');
-        link.href = chosen.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.download = '';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        clearError();
+        const originalHtml = downloadBtn.innerHTML;
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>DOWNLOADING...</span>';
+        try {
+          const response = await fetch('/api/tiktok-download', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: chosen.url, kind: chosen.type || 'video' })
+          });
+          if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(data.error || `Download gagal (${response.status}).`);
+          }
+          const blob = await response.blob();
+          if (!blob.size) throw new Error('File yang diterima kosong.');
+          const disposition = response.headers.get('Content-Disposition') || '';
+          const match = disposition.match(/filename="?([^";]+)"?/i);
+          const filename = match ? match[1] : `kyzen-tiktok-${Date.now()}`;
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = filename;
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        } catch (err) {
+          showError(err?.message || 'Gagal mengunduh media TikTok.');
+        } finally {
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = originalHtml;
+        }
       }
 
       function updateClearBtnVisibility() {
