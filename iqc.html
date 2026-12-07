@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#070708" />
   <meta name="description" content="IQC Generator by Kyzen — Create your iPhone chat image." />
-  <title>IQC Generator — ZenHDIN</title>
+  <title>IQC Generator — Create your iPhone Chat</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -264,6 +264,12 @@
     }
 
     .hamburger-btn {
+      display: inline-flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      flex: 0 0 38px;
+      position: relative;
+      z-index: 60;
       width: 38px;
       height: 38px;
       border-radius: var(--radius-sm);
@@ -912,11 +918,6 @@
         font-size: 0.68rem;
       }
     }
-  
-    /* Embedded mode: navigation is provided by the main ZenHDIN hamburger menu. */
-    .navbar, .sidebar-backdrop, .sidebar, .site-footer { display: none !important; }
-    .main-container { padding-top: 24px !important; }
-    body { min-height: 100%; }
   </style>
 </head>
 <body>
@@ -1013,6 +1014,14 @@
 
     <!-- C. NAVIGASI MENU -->
     <nav class="sidebar-nav" aria-label="Menu Utama">
+      <a href="index.html" class="nav-item glass-silver-btn" aria-label="Kembali ke menu utama ZenHDIN">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="m12 19-7-7 7-7"></path>
+        </svg>
+        <span>Kembali ke ZenHDIN</span>
+      </a>
+
       <button type="button" class="nav-item glass-silver-btn active" data-nav-target="home">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
@@ -1352,18 +1361,6 @@
       }
 
       initBannerVideoWithAudio();
-
-      // Hentikan media IQC saat menu lain dibuka agar audio tidak saling tumpang tindih.
-      window.addEventListener('message', (event) => {
-        if (event.data === 'zenhdin:pause-media') {
-          if (heroVideo) heroVideo.pause();
-        } else if (event.data === 'zenhdin:resume-media') {
-          if (heroVideo) heroVideo.play().catch(() => {});
-        }
-      });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden && heroVideo) heroVideo.pause();
-      });
 
       /* ======================================================================
          3. IQC GENERATOR FORM, PRIMARY + FALLBACK API & DOWNLOAD
