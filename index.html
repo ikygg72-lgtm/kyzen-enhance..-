@@ -1360,6 +1360,27 @@
     .site-footer { letter-spacing:.025em; }
     @media(max-width:540px) { .downloader-quality-options { grid-template-columns:1fr; } .quality-option-btn { min-height:68px; } .downloader-result-preview { padding:10px; } }
 
+
+    /* KYZEN VIDEO ENHANCER — premium glass extension */
+    .glass-surface{background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 38px rgba(0,0,0,.22)}
+    .enhance-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:20px;margin:0 0 22px}
+    .enhance-mode-tab{position:relative;display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;border:1px solid transparent;border-radius:14px;color:var(--text-secondary);min-width:0;transition:.2s ease}
+    .enhance-mode-tab.active{color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.055));border-color:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.18)}
+    .enhance-mode-tab>span:nth-child(2){display:grid;gap:3px}.enhance-mode-tab strong{font-size:13px}.enhance-mode-tab small{font-size:10px;color:var(--text-muted);line-height:1.35}.enhance-mode-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.09);font-size:21px;color:#e5e7eb;flex:none}
+    .new-feature-tag{font-style:normal;font-size:8px;letter-spacing:.08em;color:#dbeafe;background:rgba(147,197,253,.14);border:1px solid rgba(191,219,254,.2);padding:3px 5px;border-radius:6px;position:absolute;right:8px;top:7px}
+    #videoEnhancerPanel[hidden]{display:none!important}.video-enhancer-panel{display:grid;gap:16px}.video-card-subtitle,.video-option-note{font-size:11px;color:var(--text-muted);margin-top:4px}.video-dropzone{width:100%;min-height:174px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:22px;text-align:center;border-style:dashed}.video-upload-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.1);font-size:27px}.video-dropzone strong{font-size:13px}.video-dropzone small{font-size:10px;color:var(--text-muted)}.video-pick-label{margin-top:7px;padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.13);font-size:11px;font-weight:600}
+    .video-preview-wrap{display:grid;gap:10px}.video-preview-wrap video,.video-result-card video{width:100%;max-height:420px;object-fit:contain;background:#050505;border-radius:15px}.video-file-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text-secondary)}.video-progress-track{height:7px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1);margin-top:12px}.video-progress-track>div{height:100%;width:0;background:linear-gradient(90deg,#9ca3af,#f4f4f5);border-radius:99px;transition:width .15s}.video-result-actions{display:flex;justify-content:center;margin-top:14px}.video-result-actions a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:13px;font-size:12px;font-weight:700}.video-result-card[hidden]{display:none!important}
+    @media(max-width:480px){.enhance-mode-switch{gap:5px;padding:6px}.enhance-mode-tab{gap:7px;padding:12px 8px}.enhance-mode-tab strong{font-size:12px}.enhance-mode-tab small{font-size:9px}.enhance-mode-icon{width:30px;height:30px}.new-feature-tag{right:5px;top:5px;font-size:7px}}
+
+
+    .video-metadata-probe{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-9999px!important}
+    .video-file-meta{padding:12px 14px;border-radius:13px;align-items:center}.video-file-meta>span:first-child{display:grid;gap:4px;min-width:0}.video-file-meta strong{font-size:12px;overflow-wrap:anywhere;color:var(--text-primary)}.video-file-meta small{font-size:10px;color:var(--text-muted)}.file-ready-dot{width:8px;height:8px;border-radius:50%;background:#9be7c2;box-shadow:0 0 12px rgba(155,231,194,.65);flex:none}
+    .video-enhancer-panel .select-wrapper{position:relative}.video-enhancer-panel .select-wrapper>select{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;inset:auto!important}
+    .glass-select{position:relative;width:100%;z-index:4}.glass-select.open{z-index:30}.glass-select-trigger{width:100%;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:13px 16px;border-radius:15px;color:var(--text-primary);background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.16);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font:inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s}.glass-select-trigger:after{content:"";width:8px;height:8px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7;flex:none}.glass-select.open .glass-select-trigger{border-color:rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 3px rgba(255,255,255,.045),0 12px 30px rgba(0,0,0,.28)}
+    .glass-select-menu{position:absolute;left:0;right:0;top:calc(100% + 9px);padding:7px;border-radius:17px;background:linear-gradient(145deg,rgba(54,56,61,.97),rgba(25,26,30,.97));border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 48px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);max-height:min(48vh,360px);overflow:auto;opacity:0;transform:translateY(-7px) scale(.985);transform-origin:top center;pointer-events:none;transition:opacity .18s ease,transform .18s ease}.glass-select.open .glass-select-menu{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}.glass-select-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#f4f4f5;text-align:left;font:inherit;font-size:13px;line-height:1.4;cursor:pointer}.glass-select-option+.glass-select-option{margin-top:3px}.glass-select-option[aria-selected="true"]{background:linear-gradient(110deg,rgba(255,255,255,.17),rgba(255,255,255,.065));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.glass-select-option[aria-selected="true"]:after{content:"✓";color:#c9f5df;font-weight:700}.glass-select-option:active{background:rgba(255,255,255,.18)}
+    .video-result-card{scroll-margin-top:20px}.video-result-card video{background:#050505}
+    @media(prefers-reduced-motion:reduce){.glass-select-menu,.glass-select-trigger{transition:none}}
+
   </style>
 </head>
 <body>
@@ -1523,6 +1544,16 @@
         ></video>
       </div>
 
+      <div class="enhance-mode-switch glass-surface" role="tablist" aria-label="Pilih jenis peningkatan">
+        <button type="button" class="enhance-mode-tab active" id="imageModeTab" role="tab" aria-selected="true" aria-controls="imageEnhancerPanel">
+          <span class="enhance-mode-icon">▧</span><span><strong>Image HD</strong><small>Tingkatkan kualitas foto</small></span>
+        </button>
+        <button type="button" class="enhance-mode-tab" id="videoModeTab" role="tab" aria-selected="false" aria-controls="videoEnhancerPanel">
+          <span class="enhance-mode-icon">▷</span><span><strong>Video HD</strong><small>Tingkatkan kualitas video</small></span><i class="new-feature-tag">NEW</i>
+        </button>
+      </div>
+
+      <div id="imageEnhancerPanel">
       <!-- Upload Card -->
       <div class="card">
         <div class="card-header">
@@ -1686,6 +1717,68 @@
           </svg>
           <span>Download Result</span>
         </button>
+      </div>
+      </div><!-- /imageEnhancerPanel -->
+
+      <div id="videoEnhancerPanel" class="video-enhancer-panel" hidden>
+        <div class="card video-upload-card">
+          <div class="card-header">
+            <div><h2 class="card-title">AI Video Enhancement</h2><p class="video-card-subtitle">Pulihkan detail dan tingkatkan resolusi video.</p></div>
+            <span class="sim-badge">VIDEO HD</span>
+          </div>
+          <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm,.mp4,.mov,.avi,.mkv,.webm" hidden />
+          <button type="button" class="video-dropzone glass-silver-btn" id="videoDropzone">
+            <span class="video-upload-symbol">＋</span>
+            <strong>Pilih video dari perangkat</strong>
+            <small>MP4, MOV, AVI, MKV, atau WebM</small>
+            <span class="video-pick-label">Pilih Video</span>
+          </button>
+          <div class="video-preview-wrap" id="videoPreviewWrap" hidden>
+            <video id="videoOriginalPreview" class="video-metadata-probe" playsinline preload="metadata"></video>
+            <div class="video-file-meta glass-surface"><span><strong id="videoFileName">video.mp4</strong><small id="videoFileInfo">-</small></span><span class="file-ready-dot" aria-hidden="true"></span></div>
+            <button type="button" class="btn-secondary glass-silver-btn" id="removeVideoBtn">Ganti video</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Pengaturan Peningkatan</h2></div>
+          <div class="form-group">
+            <label class="form-label" for="videoModelSelect">Mode AI</label>
+            <div class="select-wrapper"><select id="videoModelSelect" class="model-select">
+              <option value="general_restore_1x">General Restore · 1×</option>
+              <option value="general_restore_2x" selected>General Restore · 2×</option>
+              <option value="general_restore_4x">General Restore · 4×</option>
+              <option value="ultrahd_restore_2x">Ultra HD · 2×</option>
+              <option value="portrait_restore_1x">Portrait Restore · 1×</option>
+              <option value="portrait_restore_2x">Portrait Restore · 2×</option>
+              <option value="face_soft_2x">Face Soft · 2×</option>
+              <option value="generative_1x">Generative Video · 1×</option>
+              <option value="frame_interpolation">Frame Interpolation · Gerak lebih halus</option>
+            </select></div>
+            <p class="video-option-note" id="videoModelNote">Restorasi umum untuk detail dan noise.</p>
+          </div>
+          <div class="form-group" id="frameRateGroup" hidden>
+            <label class="form-label" for="videoFrameRateSelect">Target frame rate</label>
+            <div class="select-wrapper"><select id="videoFrameRateSelect" class="model-select"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select></div>
+            <p class="video-option-note">Khusus Frame Interpolation. Maksimal 120 FPS.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="videoResolutionSelect">Resolusi hasil</label>
+            <div class="select-wrapper"><select id="videoResolutionSelect" class="model-select">
+              <option value="720p">HD · 720p</option><option value="1080p" selected>Full HD · 1080p</option><option value="2k">2K · 1440p</option><option value="4k">4K · 2160p</option><option value="8k">8K · 4320p</option>
+            </select></div>
+            <p class="video-option-note">Waktu proses dan penggunaan kredit mengikuti durasi, resolusi, dan frame rate video.</p>
+          </div>
+          <button type="button" class="btn-primary glass-silver-btn" id="videoEnhanceBtn" disabled><span>Tingkatkan Video</span></button>
+          <div class="status-banner" id="videoEnhanceStatus" role="status" aria-live="polite"></div>
+          <div class="video-progress-track" id="videoProgressTrack" hidden><div id="videoProgressBar"></div></div>
+        </div>
+
+        <div class="card video-result-card" id="videoResultCard" hidden>
+          <div class="card-header"><h2 class="card-title">Hasil Video</h2><span class="sim-badge">SELESAI</span></div>
+          <video id="videoEnhancedPreview" controls playsinline preload="metadata"></video>
+          <div class="video-result-actions"><a class="btn-primary glass-silver-btn" id="videoDownloadBtn" href="#" download>Download Video HD</a></div>
+        </div>
       </div>
     </section>
 
@@ -3062,6 +3155,130 @@
       };
     })();
 
+    const VideoEnhancementModule = (() => {
+      const input = document.getElementById('videoFileInput');
+      const dropzone = document.getElementById('videoDropzone');
+      const previewWrap = document.getElementById('videoPreviewWrap');
+      const preview = document.getElementById('videoOriginalPreview');
+      const enhanceBtn = document.getElementById('videoEnhanceBtn');
+      const status = document.getElementById('videoEnhanceStatus');
+      const progressTrack = document.getElementById('videoProgressTrack');
+      const progressBar = document.getElementById('videoProgressBar');
+      const resultCard = document.getElementById('videoResultCard');
+      const resultVideo = document.getElementById('videoEnhancedPreview');
+      const downloadBtn = document.getElementById('videoDownloadBtn');
+      const imageTab = document.getElementById('imageModeTab');
+      const videoTab = document.getElementById('videoModeTab');
+      const imagePanel = document.getElementById('imageEnhancerPanel');
+      const videoPanel = document.getElementById('videoEnhancerPanel');
+      const modelSelect = document.getElementById('videoModelSelect');
+      const resolutionSelect = document.getElementById('videoResolutionSelect');
+      const frameRateGroup = document.getElementById('frameRateGroup');
+      let file = null, metadata = null, busy = false;
+
+      function setMode(mode) {
+        const video = mode === 'video'; imagePanel.hidden = video; videoPanel.hidden = !video;
+        imageTab.classList.toggle('active', !video); videoTab.classList.toggle('active', video);
+        imageTab.setAttribute('aria-selected', String(!video)); videoTab.setAttribute('aria-selected', String(video));
+      }
+      function showStatus(message, error = false) { status.textContent = message; status.className = `status-banner active${error ? ' error' : ''}`; }
+      function updateModelOptions() {
+        const model = modelSelect.value;
+        const notes = {
+          general_restore_1x:'Restorasi umum untuk mengurangi noise dan blur tanpa target upscale khusus.',
+          general_restore_2x:'Restorasi umum untuk memulihkan detail dan mengurangi noise.',
+          general_restore_4x:'Restorasi umum dengan opsi upscale 4×.',
+          ultrahd_restore_2x:'Model Ultra HD untuk meningkatkan kejernihan dan tekstur video.',
+          portrait_restore_1x:'Pemulihan wajah pada video tanpa target upscale khusus.',
+          portrait_restore_2x:'Pemulihan wajah pada video dengan upscale 2×.',
+          face_soft_2x:'Model Face Soft untuk memperhalus tampilan wajah dengan upscale 2×.',
+          generative_1x:'Model generatif untuk rekonstruksi detail video.',
+          frame_interpolation:'Membuat frame tambahan agar gerakan video lebih halus.'
+        };
+        document.getElementById('videoModelNote').textContent = notes[model] || '';
+        frameRateGroup.hidden = model !== 'frame_interpolation';
+      }
+      function setFile(selected) {
+        if (!selected) return;
+        const allowed = ['video/mp4','video/quicktime','video/x-msvideo','video/x-matroska','video/webm'];
+        const ext = (selected.name.split('.').pop() || '').toLowerCase();
+        if (!allowed.includes(selected.type) && !['mp4','mov','avi','mkv','webm'].includes(ext)) return showStatus('Format video belum didukung.', true);
+        if (preview.src.startsWith('blob:')) URL.revokeObjectURL(preview.src);
+        file = selected; metadata = null; preview.src = URL.createObjectURL(selected);
+        previewWrap.hidden = false; dropzone.hidden = true; enhanceBtn.disabled = true;
+        document.getElementById('videoFileName').textContent = selected.name;
+        document.getElementById('videoFileInfo').textContent = `${(selected.size / 1024 / 1024).toFixed(1)} MB · Membaca metadata...`;
+        resultCard.hidden = true; showStatus('Memeriksa informasi video...');
+        preview.onloadedmetadata = () => {
+          metadata = { width: preview.videoWidth, height: preview.videoHeight, duration: preview.duration };
+          document.getElementById('videoFileInfo').textContent = `${metadata.width} × ${metadata.height} · ${Math.floor(metadata.duration / 60)}:${String(Math.floor(metadata.duration % 60)).padStart(2,'0')}`;
+          if (!metadata.width || !metadata.height || !Number.isFinite(metadata.duration)) return showStatus('Metadata video tidak dapat dibaca.', true);
+          if (metadata.duration < 0.5 || metadata.duration > 3600) return showStatus('Durasi video harus antara 0,5 detik dan 1 jam.', true);
+          if (metadata.width * metadata.height > 36000000) return showStatus('Resolusi sumber video melewati batas yang didukung.', true);
+          enhanceBtn.disabled = false; showStatus('Video siap diproses. Pilih mode dan resolusi hasil.');
+        };
+        preview.onerror = () => showStatus('Metadata video tidak dapat dibaca browser. Coba MP4 atau MOV.', true);
+      }
+      function uploadFile(url, contentType) {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest(); xhr.open('PUT', url); xhr.setRequestHeader('Content-Type', contentType);
+          xhr.upload.onprogress = e => { if (e.lengthComputable) progressBar.style.width = `${Math.round(e.loaded / e.total * 100)}%`; };
+          xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Upload gagal (${xhr.status}).`));
+          xhr.onerror = () => reject(new Error('Koneksi upload terputus.')); xhr.send(file);
+        });
+      }
+      async function startEnhancement() {
+        if (!file || !metadata || busy) return;
+        busy = true; enhanceBtn.disabled = true; progressTrack.hidden = false; progressBar.style.width = '0%'; resultCard.hidden = true;
+        try {
+          showStatus('Menyiapkan ruang upload...');
+          const initResponse = await fetch('/api/video-upload', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:file.name})});
+          const initData = await initResponse.json().catch(() => ({})); if (!initResponse.ok) throw new Error(initData.error || 'Upload belum dapat disiapkan.');
+          showStatus('Mengunggah video...'); await uploadFile(initData.upload_url, initData.content_type);
+          progressBar.style.width = '100%'; showStatus('Video terkirim. Memulai peningkatan...');
+          const body = {upload_token:initData.upload_token,model:modelSelect.value,resolution:resolutionSelect.value,original_resolution:[metadata.width,metadata.height]};
+          if (modelSelect.value === 'frame_interpolation') body.frame_rate = Number(document.getElementById('videoFrameRateSelect').value);
+          const taskResponse = await fetch('/api/video-enhance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+          const task = await taskResponse.json().catch(() => ({})); if (!taskResponse.ok) throw new Error(task.error || 'Proses video tidak dapat dimulai.');
+          if (!task.job_id) throw new Error('ID proses tidak diterima.');
+          let completed = false;
+          for (let i=0;i<180;i++) {
+            showStatus(`Video sedang ditingkatkan... ${i+1}/180`); await new Promise(r => setTimeout(r,5000));
+            const poll = await fetch(`/api/status?job_id=${encodeURIComponent(task.job_id)}`); const data = await poll.json().catch(() => ({}));
+            if (!poll.ok) throw new Error(data.error || 'Status proses tidak dapat diperiksa.');
+            if (data.status === 'ERROR') throw new Error(data.error || 'Video gagal diproses.');
+            if (data.status === 'COMPLETED' && data.res_url) { completed = true; break; }
+          }
+          if (!completed) throw new Error('Proses belum selesai setelah 15 menit. Coba periksa kembali nanti.');
+          const resultUrl = `/api/video-download?job_id=${encodeURIComponent(task.job_id)}`;
+          resultVideo.src = `${resultUrl}&inline=1`; downloadBtn.href = resultUrl; resultCard.hidden = false;
+          showStatus('Selesai! Preview hasil tersedia di bagian bawah.'); resultCard.scrollIntoView({behavior:'smooth',block:'nearest'});
+        } catch (error) { showStatus(error.message || 'Terjadi kendala saat memproses video.', true); }
+        finally { busy = false; enhanceBtn.disabled = !metadata; }
+      }
+      function buildGlassSelect(select) {
+        const wrap = select.closest('.select-wrapper'); if (!wrap || wrap.querySelector('.glass-select')) return;
+        const root = document.createElement('div'); root.className = 'glass-select';
+        const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'glass-select-trigger'; trigger.setAttribute('aria-haspopup','listbox'); trigger.setAttribute('aria-expanded','false');
+        const label = document.createElement('span'); label.textContent = select.options[select.selectedIndex]?.text || '';
+        const menu = document.createElement('div'); menu.className = 'glass-select-menu'; menu.setAttribute('role','listbox');
+        function sync(){ label.textContent = select.options[select.selectedIndex]?.text || ''; [...menu.children].forEach((b,i)=>b.setAttribute('aria-selected',String(select.options[i].value===select.value))); }
+        trigger.append(label); trigger.addEventListener('click',()=>{const open=root.classList.toggle('open');trigger.setAttribute('aria-expanded',String(open));});
+        [...select.options].forEach(option=>{const b=document.createElement('button');b.type='button';b.className='glass-select-option';b.textContent=option.text;b.setAttribute('role','option');b.setAttribute('aria-selected',String(option.value===select.value));b.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));sync();root.classList.remove('open');trigger.setAttribute('aria-expanded','false');});menu.append(b);});
+        root.append(trigger,menu); wrap.append(root); select.addEventListener('change',sync);
+        document.addEventListener('click',e=>{if(!root.contains(e.target)){root.classList.remove('open');trigger.setAttribute('aria-expanded','false');}});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){root.classList.remove('open');trigger.setAttribute('aria-expanded','false');}});
+      }
+      function init() {
+        imageTab.addEventListener('click',()=>setMode('image')); videoTab.addEventListener('click',()=>setMode('video'));
+        dropzone.addEventListener('click',()=>input.click()); input.addEventListener('change',()=>setFile(input.files&&input.files[0]));
+        document.getElementById('removeVideoBtn').addEventListener('click',()=>{if(preview.src.startsWith('blob:'))URL.revokeObjectURL(preview.src);preview.removeAttribute('src');preview.load();file=null;metadata=null;input.value='';previewWrap.hidden=true;dropzone.hidden=false;enhanceBtn.disabled=true;progressTrack.hidden=true;status.className='status-banner';resultCard.hidden=true;});
+        enhanceBtn.addEventListener('click',startEnhancement); modelSelect.addEventListener('change',updateModelOptions);
+        buildGlassSelect(modelSelect); buildGlassSelect(resolutionSelect); buildGlassSelect(document.getElementById('videoFrameRateSelect')); updateModelOptions();
+      }
+      return {init};
+    })();
+
     /**
      * ========================================================================
      * 10. INITIALIZE APPLICATION
@@ -3073,6 +3290,7 @@
       ModelModule.init();
       ComparisonModule.init();
       EnhancementModule.init();
+      VideoEnhancementModule.init();
       BackgroundAudioModule.init();
       DownloaderAudioModule.init();
       TiktokDownloaderModule.setBackendHandler(async (url) => {
