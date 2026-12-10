@@ -31,10 +31,16 @@ module.exports = async (req, res) => {
     try { uploadUrl = new URL(data.upload_url); accessUrl = new URL(data.access_url); } catch { throw new Error('Alamat upload tidak valid.'); }
     if (uploadUrl.protocol !== 'https:' || accessUrl.protocol !== 'https:') throw new Error('Alamat upload tidak aman.');
     if (!data.upload_url || !data.access_url || !data.content_type) {
-      throw new Error('Upload belum dapat disiapkan. Coba lagi.');
+      throw new Error('Respons pre-signed upload HitPaw tidak lengkap.');
+    }
+    if (data.content_type !== contentType) {
+      throw new Error(`Content-Type upload tidak cocok. Diharapkan ${contentType}, diterima ${data.content_type}.`);
     }
 
-    const expires = Date.now() + 30 * 60 * 1000;
+    const presignExpiry = Number(data.expire_at);
+    const expires = Number.isFinite(presignExpiry) && presignExpiry > 0
+      ? Math.min(presignExpiry * 1000, Date.now() + 30 * 60 * 1000)
+      : Date.now() + 30 * 60 * 1000;
     const payload = Buffer.from(JSON.stringify({ url: data.access_url, ext, exp: expires })).toString('base64url');
     const token = `${payload}.${sign(payload)}`;
     return res.status(200).json({ upload_url: data.upload_url, content_type: data.content_type, upload_token: token });
